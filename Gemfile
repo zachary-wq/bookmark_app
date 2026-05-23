@@ -97,6 +97,8 @@ gem "rubyzip"
 # A Ruby Library for dealing with money and currency conversion.
 gem "money"
 
+gem "vite_rails"
+
 group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
   gem "debug", platforms: %i[ mri windows ], require: "debug/prelude"
