@@ -1,24 +1,66 @@
-# README
+# LinkNest
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+LinkNest is a Rails full-stack application for browser bookmark and tab management.
 
-Things you may want to cover:
+## Requirements
 
-* Ruby version
+- Ruby 4.0.2
+- Rails 8.1.3, installed through Bundler
+- PostgreSQL
+- Bun and Node.js/npm
 
-* System dependencies
+## Local Setup
 
-* Configuration
+Install PostgreSQL and create a local database role that can create databases. Then prepare local configuration:
 
-* Database creation
+```bash
+cp .env.example .env
+```
 
-* Database initialization
+Set `DB_USERNAME` and `DB_PASSWORD` in `.env` for your PostgreSQL role. The development and test database names default to `bookmark_app_development` and `bookmark_app_test`.
 
-* How to run the test suite
+Install dependencies and create or migrate the databases:
 
-* Services (job queues, cache servers, search engines, etc.)
+```bash
+bin/setup --skip-server
+```
 
-* Deployment instructions
+To prepare the databases again without reinstalling dependencies:
 
-* ...
+```bash
+bin/rails db:prepare
+RAILS_ENV=test bin/rails db:prepare
+```
+
+## Development
+
+Run Rails and Vite together:
+
+```bash
+bin/dev
+```
+
+Open <http://localhost:3000>. `Procfile.dev` starts the Rails server and the Vite development server.
+
+## Test And Verification
+
+Run the Rails test suite:
+
+```bash
+bin/rails test
+```
+
+Run the baseline code and frontend build checks:
+
+```bash
+bin/rubocop
+npx tsc --noEmit
+bin/vite build
+```
+
+Inspect migration status for both local databases when diagnosing setup:
+
+```bash
+bin/rails db:migrate:status
+RAILS_ENV=test bin/rails db:migrate:status
+```
