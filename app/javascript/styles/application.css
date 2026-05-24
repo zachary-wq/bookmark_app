@@ -1,1 +1,4 @@
 @import "tailwindcss";
+/* search daisyui class */
+@source "../../views";
+@plugin "daisyui";
