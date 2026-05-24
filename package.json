@@ -2,19 +2,24 @@
   "name": "app",
   "private": true,
   "version": "0.0.1",
-  "scripts": {
-    "build": "bun bun.config.js",
-    "build:css": "bunx @tailwindcss/cli -i ./app/assets/stylesheets/application.tailwind.css -o ./app/assets/builds/application.css --minify"
-  },
   "dependencies": {
     "@hotwired/stimulus": "^3.2.2",
     "@hotwired/turbo-rails": "^8.0.23",
-    "@tailwindcss/cli": "^4.3.0",
+    "daisyui": "^5.5.20",
     "tailwindcss": "^4.3.0",
     "react": "^19.2.6",
     "react-dom": "^19.2.6"
   },
+
+  "scripts": {
+    "build": "npx vite build",
+    "build:widget": "WIDGET_TARGET=gumroad npx vite build --config vite.config.widget.ts && WIDGET_TARGET=gumroad-embed npx vite build --config vite.config.widget.ts",
+    "lint-fast": "DISABLE_TYPE_CHECKED=1 npx eslint",
+    "setup": "bundle exec rails js:export"
+  },
+
   "devDependencies": {
+    "@tailwindcss/vite": "^4.3.0",
     "vite": "^8.0.0",
     "vite-plugin-ruby": "^5.2.0",
     "@eslint/js": "^10.0.1",
