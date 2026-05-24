@@ -1,0 +1,57 @@
+<% content_for :title, "Create account | Bookmark App" %>
+
+<div class="hero min-h-screen bg-base-200">
+  <div class="hero-content w-full">
+    <div class="card card-border bg-base-100 w-full max-w-md shadow-xl">
+      <div class="card-body gap-6">
+        <div class="space-y-2">
+          <h1 class="card-title text-2xl">Create account</h1>
+          <p class="text-base-content/70">Start saving and organizing your bookmarks.</p>
+        </div>
+
+        <% if flash[:alert] %>
+          <div role="alert" class="alert alert-error alert-soft">
+            <span><%= flash[:alert] %></span>
+          </div>
+        <% end %>
+
+        <% if @user.errors.any? %>
+          <div role="alert" class="alert alert-error alert-soft">
+            <div>
+              <p class="font-semibold">Could not create account</p>
+              <ul class="mt-1 list-inside list-disc text-sm">
+                <% @user.errors.full_messages.each do |message| %>
+                  <li><%= message %></li>
+                <% end %>
+              </ul>
+            </div>
+          </div>
+        <% end %>
+
+        <%= form_with model: @user, url: registration_path, class: "space-y-4" do |form| %>
+          <fieldset class="fieldset">
+            <%= form.label :email_address, "Email address", class: "fieldset-legend" %>
+            <%= form.email_field :email_address, required: true, autofocus: true, autocomplete: "username", placeholder: "you@example.com", class: "input w-full" %>
+          </fieldset>
+
+          <fieldset class="fieldset">
+            <%= form.label :password, "Password", class: "fieldset-legend" %>
+            <%= form.password_field :password, required: true, autocomplete: "new-password", placeholder: "Create a password", maxlength: 72, class: "input w-full" %>
+          </fieldset>
+
+          <fieldset class="fieldset">
+            <%= form.label :password_confirmation, "Confirm password", class: "fieldset-legend" %>
+            <%= form.password_field :password_confirmation, required: true, autocomplete: "new-password", placeholder: "Confirm your password", maxlength: 72, class: "input w-full" %>
+          </fieldset>
+
+          <%= form.submit "Create account", class: "btn btn-primary btn-block" %>
+        <% end %>
+
+        <p class="text-center text-sm text-base-content/70">
+          Already have an account?
+          <%= link_to "Sign in", new_session_path, class: "link link-primary" %>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
