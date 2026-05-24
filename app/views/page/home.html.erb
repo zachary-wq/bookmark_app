@@ -1,15 +1,223 @@
-<h1>Page#home</h1>
-<p>Find me in app/views/page/home.html.erb</p>
+<% content_for :title, "LinkNest | Organize bookmarks and browser tabs" %>
 
+<div class="min-h-screen bg-base-100 text-base-content">
+  <header class="border-b border-base-200 bg-base-100">
+    <nav class="navbar mx-auto max-w-7xl px-4 sm:px-6 lg:px-8" aria-label="Primary navigation">
+      <div class="navbar-start">
+        <%= link_to root_path, class: "btn btn-ghost gap-2 px-2 text-xl font-bold" do %>
+          <span class="badge badge-primary badge-lg font-bold">L</span>
+          LinkNest
+        <% end %>
+      </div>
 
-<!--HTML from anywhere-->
-<div data-controller="hello">
-  <input data-hello-target="name" type="text">
+      <div class="navbar-center hidden gap-1 md:flex">
+        <a class="btn btn-ghost btn-sm" href="#features">Features</a>
+        <a class="btn btn-ghost btn-sm" href="#workflow">Workflow</a>
+        <a class="btn btn-ghost btn-sm" href="#control">Data control</a>
+      </div>
 
-  <button data-action="click->hello#greet">
-    Greet
-  </button>
+      <div class="navbar-end gap-2">
+        <%= link_to "Sign in", new_session_path, class: "btn btn-ghost btn-sm sm:btn-md" %>
+        <%= link_to "Get started", new_registration_path, class: "btn btn-primary btn-sm sm:btn-md" %>
+      </div>
+    </nav>
+  </header>
 
-  <span data-hello-target="output">
-  </span>
+  <main>
+    <section class="hero bg-base-200">
+      <div class="hero-content mx-auto w-full max-w-7xl flex-col gap-12 px-4 py-16 sm:px-6 lg:flex-row lg:px-8 lg:py-24">
+        <div class="max-w-xl space-y-7 lg:flex-1">
+          <span class="badge badge-primary badge-outline badge-lg">Bookmarks and tabs, connected</span>
+
+          <div class="space-y-5">
+            <h1 class="text-4xl font-bold leading-tight tracking-tight sm:text-5xl">
+              Turn open tabs into a workspace you can find again.
+            </h1>
+            <p class="text-lg leading-relaxed text-base-content/70">
+              LinkNest brings bookmarks, browser sessions, and structured workspaces into one library for Chrome,
+              Edge, and the web.
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-3 sm:flex-row">
+            <%= link_to "Create your account", new_registration_path, class: "btn btn-primary btn-lg" %>
+            <a class="btn btn-outline btn-lg" href="#features">See how it works</a>
+          </div>
+
+          <div class="flex flex-wrap gap-3 text-sm">
+            <span class="badge badge-ghost badge-lg">Focused workspaces</span>
+            <span class="badge badge-ghost badge-lg">Fast retrieval</span>
+            <span class="badge badge-ghost badge-lg">Portable library</span>
+          </div>
+        </div>
+
+        <div class="w-full max-w-xl lg:flex-1">
+          <div class="mockup-browser border border-base-300 bg-base-100 shadow-2xl">
+            <div class="mockup-browser-toolbar">
+              <div class="input border-base-300 bg-base-200 text-base-content/60">linknest.app/workspaces/research</div>
+            </div>
+            <div class="space-y-4 border-t border-base-300 bg-base-100 p-5 sm:p-7">
+              <div class="flex items-center justify-between">
+                <div>
+                  <p class="text-xs font-semibold uppercase tracking-wider text-base-content/50">Current workspace</p>
+                  <p class="text-lg font-semibold">Browser extension research</p>
+                </div>
+                <span class="badge badge-success badge-soft">Active</span>
+              </div>
+
+              <div class="grid gap-3 sm:grid-cols-3">
+                <div class="card card-border bg-base-200">
+                  <div class="card-body gap-1 p-4">
+                    <p class="text-xs text-base-content/60">Inbox</p>
+                    <p class="text-2xl font-bold">12</p>
+                  </div>
+                </div>
+                <div class="card card-border bg-base-200">
+                  <div class="card-body gap-1 p-4">
+                    <p class="text-xs text-base-content/60">Folders</p>
+                    <p class="text-2xl font-bold">28</p>
+                  </div>
+                </div>
+                <div class="card card-border bg-base-200">
+                  <div class="card-body gap-1 p-4">
+                    <p class="text-xs text-base-content/60">Saved tabs</p>
+                    <p class="text-2xl font-bold">64</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card card-border">
+                <div class="card-body gap-3 p-4">
+                  <div class="flex items-center justify-between">
+                    <p class="font-semibold">Recently collected</p>
+                    <span class="badge badge-primary badge-soft">Inbox</span>
+                  </div>
+                  <div class="space-y-2 text-sm text-base-content/70">
+                    <p class="rounded-lg bg-base-200 px-3 py-2">Rails 8 frontend architecture guide</p>
+                    <p class="rounded-lg bg-base-200 px-3 py-2">Chrome bookmarks API reference</p>
+                    <p class="rounded-lg bg-base-200 px-3 py-2">Extension sync research notes</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="mx-auto max-w-7xl space-y-10 px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+      <div class="mx-auto max-w-2xl space-y-3 text-center">
+        <span class="badge badge-primary badge-outline">A calmer browser workflow</span>
+        <h2 class="text-3xl font-bold sm:text-4xl">Collect now. Organize with context.</h2>
+        <p class="text-base-content/70">
+          Built around the workflows that turn scattered browser activity into reusable knowledge.
+        </p>
+      </div>
+
+      <div class="grid gap-5 md:grid-cols-3">
+        <article class="card card-border bg-base-100 shadow-sm">
+          <div class="card-body gap-4">
+            <span class="badge badge-primary badge-soft">Capture</span>
+            <h3 class="card-title">Save pages and windows</h3>
+            <p class="text-base-content/70">
+              Collect a useful page or preserve the tabs from a research session without losing your train of
+              thought.
+            </p>
+          </div>
+        </article>
+
+        <article class="card card-border bg-base-100 shadow-sm">
+          <div class="card-body gap-4">
+            <span class="badge badge-secondary badge-soft">Organize</span>
+            <h3 class="card-title">Workspaces with a tree</h3>
+            <p class="text-base-content/70">
+              Separate projects into focused workspaces, nested folders, tags, and an Inbox for items to sort
+              later.
+            </p>
+          </div>
+        </article>
+
+        <article class="card card-border bg-base-100 shadow-sm">
+          <div class="card-body gap-4">
+            <span class="badge badge-accent badge-soft">Retrieve</span>
+            <h3 class="card-title">Search where you work</h3>
+            <p class="text-base-content/70">
+              Find saved references by title, URL, tag, or folder path from the web interface and browser tools.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="workflow" class="bg-base-200">
+      <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+        <div class="grid items-start gap-10 lg:grid-cols-2">
+          <div class="space-y-4">
+            <span class="badge badge-primary badge-outline">Designed for active research</span>
+            <h2 class="text-3xl font-bold">One workspace per browser context.</h2>
+            <p class="max-w-lg text-base-content/70">
+              Keep work, study, and personal reading separate. A browser connection focuses on one active workspace,
+              while the web app keeps your full collection manageable.
+            </p>
+          </div>
+
+          <div class="space-y-4">
+            <div class="card card-border bg-base-100">
+              <div class="card-body flex-row items-start gap-4 p-5">
+                <span class="badge badge-primary badge-lg">1</span>
+                <div>
+                  <h3 class="font-semibold">Pick a workspace</h3>
+                  <p class="text-sm text-base-content/70">Focus each browser on the collection relevant right now.</p>
+                </div>
+              </div>
+            </div>
+            <div class="card card-border bg-base-100">
+              <div class="card-body flex-row items-start gap-4 p-5">
+                <span class="badge badge-primary badge-lg">2</span>
+                <div>
+                  <h3 class="font-semibold">Collect without interruption</h3>
+                  <p class="text-sm text-base-content/70">Send links and open-tab snapshots into that workspace.</p>
+                </div>
+              </div>
+            </div>
+            <div class="card card-border bg-base-100">
+              <div class="card-body flex-row items-start gap-4 p-5">
+                <span class="badge badge-primary badge-lg">3</span>
+                <div>
+                  <h3 class="font-semibold">Organize and retrieve</h3>
+                  <p class="text-sm text-base-content/70">Sort the Inbox and return through structured search.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="control" class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+      <div class="card bg-neutral text-neutral-content shadow-xl">
+        <div class="card-body gap-8 p-8 sm:p-12 lg:flex-row lg:items-center lg:justify-between">
+          <div class="max-w-2xl space-y-3">
+            <span class="badge badge-outline text-neutral-content">Your browsing library</span>
+            <h2 class="text-3xl font-bold">Keep collected knowledge under your control.</h2>
+            <p class="text-neutral-content/70">
+              LinkNest is designed for private workspaces, portable exports, and access from the devices where you
+              actually browse.
+            </p>
+          </div>
+          <%= link_to "Create your account", new_registration_path, class: "btn btn-primary btn-lg shrink-0" %>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer footer-horizontal border-t border-base-200 bg-base-200 px-4 py-10 sm:px-6 lg:px-8">
+    <aside class="mx-auto flex w-full max-w-7xl flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+      <div class="flex items-center gap-2 font-semibold">
+        <span class="badge badge-primary font-bold">L</span>
+        LinkNest
+      </div>
+      <p class="text-sm text-base-content/60">Collect bookmarks and tabs into focused workspaces.</p>
+    </aside>
+  </footer>
 </div>
