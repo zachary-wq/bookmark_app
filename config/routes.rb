@@ -2,6 +2,7 @@ Rails.application.routes.draw do
   resource :session
   resource :registration, only: %i[ new create ]
   resources :passwords, param: :token
+  resource :dashboard, only: :show
   get "page/about"
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
