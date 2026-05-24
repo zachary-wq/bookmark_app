@@ -135,6 +135,11 @@ group :development do
 
   # A series of things you can use to benchmark a Rails or Ruby app.
   gem "derailed_benchmarks"
+
+  # Add a comment summarizing the current schema to the top or bottom of each of your models.
+  # gem "annotate", git: "https://github.com/ctran/annotate_models.git"
+  # https://github.com/drwl/annotaterb
+  gem "annotaterb"
 end
 
 group :test do

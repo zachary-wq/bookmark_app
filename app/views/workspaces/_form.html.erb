@@ -1,0 +1,52 @@
+<%= form_with(model: workspace) do |form| %>
+  <% if workspace.errors.any? %>
+    <div style="color: red">
+      <h2><%= pluralize(workspace.errors.count, "error") %> prohibited this workspace from being saved:</h2>
+
+      <ul>
+        <% workspace.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :name, style: "display: block" %>
+    <%= form.text_field :name %>
+  </div>
+
+  <div>
+    <%= form.label :description, style: "display: block" %>
+    <%= form.textarea :description %>
+  </div>
+
+  <div>
+    <%= form.label :icon, style: "display: block" %>
+    <%= form.text_field :icon %>
+  </div>
+
+  <div>
+    <%= form.label :color, style: "display: block" %>
+    <%= form.text_field :color %>
+  </div>
+
+  <div>
+    <%= form.label :visibility, style: "display: block" %>
+    <%= form.text_field :visibility %>
+  </div>
+
+  <div>
+    <%= form.label :sort_order, style: "display: block" %>
+    <%= form.number_field :sort_order %>
+  </div>
+
+  <div>
+    <%= form.label :pinned, style: "display: block" %>
+    <%= form.checkbox :pinned %>
+  </div>
+
+  <div>
+    <%= form.submit %>
+  </div>
+<% end %>
