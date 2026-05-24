@@ -1,8 +1,10 @@
 require "test_helper"
 
 class PageControllerTest < ActionDispatch::IntegrationTest
+  setup { sign_in_as users(:one) }
+
   test "should get home" do
-    get page_home_url
+    get root_url
     assert_response :success
   end
 
