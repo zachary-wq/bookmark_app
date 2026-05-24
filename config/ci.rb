@@ -4,6 +4,9 @@ CI.run do
   step "Setup", "bin/setup --skip-server"
 
   step "Style: Ruby", "bin/rubocop"
+  step "Style: Frontend", "bun run lint-fast -- --max-warnings 0"
+  step "Types: Frontend", "npx tsc --noEmit"
+  step "Build: Frontend", "bun run build"
 
   step "Security: Gem audit", "bin/bundler-audit"
   step "Security: Brakeman code analysis", "bin/brakeman --quiet --no-pager --exit-on-warn --exit-on-error"
