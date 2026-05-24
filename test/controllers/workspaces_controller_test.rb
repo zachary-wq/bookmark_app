@@ -16,12 +16,32 @@ class WorkspacesControllerTest < ActionDispatch::IntegrationTest
 
   test "should get index" do
     get workspaces_url
+
     assert_response :success
+    assert_select "title", /Workspaces/
+    assert_select "h1", "Workspaces"
+    assert_select "nav[aria-label=?]", "Workspace navigation" do
+      assert_select "a[href=?]", workspaces_path, text: /Workspaces/
+    end
+    assert_select "#workspace_#{@workspace.id}", text: /MyString/
+    assert_select "#workspace_#{workspaces(:two).id}", count: 0
   end
 
   test "should get new" do
     get new_workspace_url
+
     assert_response :success
+    assert_select "h1", "Create workspace"
+    assert_select "input[name=?]", "workspace[name]"
+  end
+
+  test "lists pinned workspaces before unpinned workspaces" do
+    pinned_workspace = Workspace.create!(user: users(:one), name: "Pinned", pinned: true)
+    Workspace.create!(user: users(:one), name: "Unset", pinned: nil)
+
+    get workspaces_url
+
+    assert_equal "workspace_#{pinned_workspace.id}", css_select("#workspaces article").first["id"]
   end
 
   test "should create workspace" do
@@ -35,7 +55,10 @@ class WorkspacesControllerTest < ActionDispatch::IntegrationTest
 
   test "should show workspace" do
     get workspace_url(@workspace)
+
     assert_response :success
+    assert_select "h1", @workspace.name
+    assert_select "a[href=?]", edit_workspace_path(@workspace), text: /Edit workspace/
   end
 
   test "should not show another users workspace" do
@@ -46,7 +69,10 @@ class WorkspacesControllerTest < ActionDispatch::IntegrationTest
 
   test "should get edit" do
     get edit_workspace_url(@workspace)
+
     assert_response :success
+    assert_select "h1", "Edit workspace"
+    assert_select "input[name=?][value=?]", "workspace[name]", @workspace.name
   end
 
   test "should update workspace" do

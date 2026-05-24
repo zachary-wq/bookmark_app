@@ -1,117 +1,184 @@
 <% content_for :title, "Dashboard | LinkNest" %>
+<% display_name = Current.user.email_address.split("@").first.tr("._-", " ").titleize %>
 
-<div class="min-h-screen bg-base-200 text-base-content">
-  <header class="border-b border-base-300 bg-base-100">
-    <nav class="navbar mx-auto max-w-7xl px-4 sm:px-6 lg:px-8" aria-label="Dashboard navigation">
-      <div class="navbar-start">
-        <%= link_to dashboard_path, class: "btn btn-ghost gap-2 px-2 text-xl font-bold" do %>
-          <span class="badge badge-primary badge-lg font-bold">L</span>
-          LinkNest
-        <% end %>
-      </div>
-
-      <div class="navbar-center hidden md:flex">
-        <span class="badge badge-primary badge-soft">Dashboard</span>
-      </div>
-
-      <div class="navbar-end">
-        <%= button_to "Sign out", session_path, method: :delete, class: "btn btn-ghost btn-sm sm:btn-md" %>
-      </div>
-    </nav>
-  </header>
-
-  <main class="mx-auto w-full max-w-7xl space-y-8 px-4 py-8 sm:px-6 lg:px-8">
-    <section class="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-      <div class="space-y-2">
-        <p class="text-sm font-semibold uppercase tracking-wider text-primary">Welcome to LinkNest</p>
-        <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">Your bookmark dashboard</h1>
-        <p class="max-w-2xl text-base-content/70">
-          Organize links and saved browser sessions into focused workspaces as your library grows.
-        </p>
-      </div>
-
-      <fieldset class="fieldset w-full lg:max-w-sm">
-        <legend class="fieldset-legend">Quick search</legend>
-        <input class="input w-full" type="search" placeholder="Search will be available with bookmarks" disabled>
-      </fieldset>
-    </section>
-
-    <section class="grid gap-4 sm:grid-cols-3" aria-label="Library overview">
-      <article class="card card-border bg-base-100">
-        <div class="card-body gap-2 p-5">
-          <p class="text-sm text-base-content/60">Workspaces</p>
-          <p class="text-3xl font-bold">0</p>
-          <p class="text-sm text-base-content/60">Create focused collections next.</p>
-        </div>
-      </article>
-      <article class="card card-border bg-base-100">
-        <div class="card-body gap-2 p-5">
-          <p class="text-sm text-base-content/60">Inbox items</p>
-          <p class="text-3xl font-bold">0</p>
-          <p class="text-sm text-base-content/60">New captures will wait here.</p>
-        </div>
-      </article>
-      <article class="card card-border bg-base-100">
-        <div class="card-body gap-2 p-5">
-          <p class="text-sm text-base-content/60">Saved sessions</p>
-          <p class="text-3xl font-bold">0</p>
-          <p class="text-sm text-base-content/60">Window snapshots arrive later.</p>
-        </div>
-      </article>
-    </section>
-
-    <section class="grid gap-6 lg:grid-cols-[1.6fr_1fr]">
-      <article class="card card-border bg-base-100">
-        <div class="card-body gap-6">
-          <div class="flex flex-wrap items-start justify-between gap-3">
-            <div class="space-y-1">
-              <h2 class="card-title">Recently collected</h2>
-              <p class="text-sm text-base-content/60">Your latest saved pages will appear here.</p>
-            </div>
-            <span class="badge badge-ghost">Empty</span>
-          </div>
-
-          <div class="rounded-lg border border-dashed border-base-300 bg-base-200 p-8 text-center">
-            <p class="font-semibold">No bookmarks yet</p>
-            <p class="mt-2 text-sm text-base-content/60">
-              Bookmark management is the next product capability to be connected to this dashboard.
+<%= render layout: "shared/authenticated_shell", locals: { active_page: :dashboard, page_label: "Dashboard" } do %>
+        <section class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div class="space-y-3">
+            <p class="text-xs font-bold uppercase tracking-[0.24em] text-primary">Library overview</p>
+            <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">Welcome back, <%= display_name %>.</h1>
+            <p class="text-lg text-base-content/65">
+              Keep links, tabs, and project research organized in one place.
             </p>
           </div>
-        </div>
-      </article>
 
-      <article class="card card-border bg-base-100">
-        <div class="card-body gap-5">
-          <div>
-            <h2 class="card-title">Getting started</h2>
-            <p class="mt-1 text-sm text-base-content/60">Your library setup path.</p>
+          <div class="flex flex-col gap-3 sm:flex-row">
+            <%= link_to "Manage workspaces", workspaces_path, class: "btn btn-outline border-base-300 bg-base-100" %>
+            <%= link_to "Create workspace", new_workspace_path, class: "btn btn-primary px-7 shadow-lg shadow-primary/15" %>
           </div>
+        </section>
 
-          <ul class="space-y-4">
-            <li class="flex gap-3">
-              <span class="badge badge-success badge-soft">Done</span>
-              <div>
-                <p class="font-medium">Create an account</p>
-                <p class="text-sm text-base-content/60">Your signed-in area is ready.</p>
+        <section class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4" aria-label="Library metrics">
+          <article class="card border border-base-200 bg-base-100 shadow-sm">
+            <div class="card-body gap-5 p-6">
+              <div class="flex items-start justify-between">
+                <span class="flex size-14 items-center justify-center rounded-lg bg-primary/15 text-primary">
+                  <svg class="size-7" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M4 7.5h6l2 2h8v9.5H4V7.5Z"/>
+                  </svg>
+                </span>
+                <span class="badge badge-primary badge-soft">Active</span>
               </div>
-            </li>
-            <li class="flex gap-3">
-              <span class="badge badge-ghost">Next</span>
               <div>
-                <p class="font-medium">Create a workspace</p>
-                <p class="text-sm text-base-content/60">Separate work, study, and personal links.</p>
+                <p class="text-xs font-semibold uppercase tracking-widest text-base-content/55">Workspaces</p>
+                <p data-testid="workspace-count" class="mt-1 text-3xl font-bold"><%= @workspace_count %></p>
               </div>
-            </li>
-            <li class="flex gap-3">
-              <span class="badge badge-ghost">Soon</span>
+            </div>
+          </article>
+
+          <article class="card border border-base-200 bg-base-100 shadow-sm">
+            <div class="card-body gap-5 p-6">
+              <div class="flex items-start justify-between">
+                <span class="flex size-14 items-center justify-center rounded-lg bg-success/15 text-success">
+                  <svg class="size-7" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M5 4.5h14v15l-7-4-7 4v-15Z"/>
+                  </svg>
+                </span>
+                <span class="badge badge-ghost badge-sm">Next</span>
+              </div>
               <div>
-                <p class="font-medium">Connect your browser</p>
-                <p class="text-sm text-base-content/60">Capture tabs from Chrome or Edge.</p>
+                <p class="text-xs font-semibold uppercase tracking-widest text-base-content/55">Inbox items</p>
+                <p class="mt-1 text-3xl font-bold">0</p>
               </div>
-            </li>
-          </ul>
-        </div>
-      </article>
-    </section>
-  </main>
-</div>
+            </div>
+          </article>
+
+          <article class="card border border-base-200 bg-base-100 shadow-sm">
+            <div class="card-body gap-5 p-6">
+              <div class="flex items-start justify-between">
+                <span class="flex size-14 items-center justify-center rounded-lg bg-warning/20 text-warning-content">
+                  <svg class="size-7" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M4 6h16v12H4V6Z"/><path d="M8 21h8M12 18v3"/>
+                  </svg>
+                </span>
+                <span class="badge badge-ghost badge-sm">Soon</span>
+              </div>
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-widest text-base-content/55">Saved sessions</p>
+                <p class="mt-1 text-3xl font-bold">0</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="card border border-base-200 bg-base-100 shadow-sm">
+            <div class="card-body gap-5 p-6">
+              <div class="flex items-start justify-between">
+                <span class="flex size-14 items-center justify-center rounded-lg bg-secondary/15 text-secondary">
+                  <svg class="size-7" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M8 12h8M12 8v8"/><circle cx="12" cy="12" r="9"/>
+                  </svg>
+                </span>
+                <span class="badge badge-ghost badge-sm">Soon</span>
+              </div>
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-widest text-base-content/55">Connections</p>
+                <p class="mt-1 text-3xl font-bold">0</p>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <section class="grid gap-6 xl:grid-cols-[minmax(0,1fr)_20rem]">
+          <article class="card border border-base-200 bg-base-100 shadow-sm">
+            <div class="card-body gap-6 p-6 sm:p-8">
+              <div class="flex flex-wrap items-start justify-between gap-4">
+                <div>
+                  <h2 class="text-xl font-bold">Your workspaces</h2>
+                  <p class="mt-1 text-sm text-base-content/60">Recently updated collections for focused research.</p>
+                </div>
+                <%= link_to "View all", workspaces_path, class: "btn btn-ghost btn-sm text-primary" %>
+              </div>
+
+              <% if @workspaces.any? %>
+                <div class="grid gap-4 md:grid-cols-2">
+                  <% @workspaces.each do |workspace| %>
+                    <%= link_to workspace_path(workspace), class: "group rounded-xl border border-base-200 p-5 transition hover:border-primary/25 hover:shadow-sm" do %>
+                      <div class="flex items-start justify-between gap-3">
+                        <span class="flex size-10 items-center justify-center rounded-lg bg-primary/10 font-bold text-primary">
+                          <%= workspace.name.to_s.first&.upcase || "W" %>
+                        </span>
+                        <% if workspace.pinned? %>
+                          <span class="badge badge-primary badge-soft badge-sm">Pinned</span>
+                        <% else %>
+                          <span class="badge badge-ghost badge-sm"><%= workspace.visibility.presence || "Private" %></span>
+                        <% end %>
+                      </div>
+                      <p class="mt-4 font-semibold group-hover:text-primary"><%= workspace.name.presence || "Untitled workspace" %></p>
+                      <p class="mt-1 line-clamp-2 min-h-10 text-sm text-base-content/55">
+                        <%= workspace.description.presence || "A dedicated collection ready for bookmarks and saved tabs." %>
+                      </p>
+                      <p class="mt-4 text-xs text-base-content/45">Updated <%= time_ago_in_words(workspace.updated_at) %> ago</p>
+                    <% end %>
+                  <% end %>
+                </div>
+              <% else %>
+                <div class="rounded-xl border border-dashed border-base-300 bg-base-200/50 p-10 text-center">
+                  <p class="font-semibold">Create your first workspace</p>
+                  <p class="mt-2 text-sm text-base-content/60">Organize a project, a reading list, or browser research.</p>
+                  <%= link_to "New workspace", new_workspace_path, class: "btn btn-primary btn-sm mt-5" %>
+                </div>
+              <% end %>
+            </div>
+          </article>
+
+          <article class="card overflow-hidden border-0 bg-primary text-primary-content shadow-lg shadow-primary/20">
+            <div class="card-body justify-between gap-8 p-7">
+              <div class="space-y-5">
+                <p class="text-xs font-bold uppercase tracking-[0.24em] text-primary-content/65">Next step</p>
+                <h2 class="text-2xl font-bold leading-tight">Build your collection by workspace.</h2>
+                <p class="text-sm leading-6 text-primary-content/75">
+                  Create a space for each project now. Browser capture and Inbox organization can attach to this
+                  structure as they become available.
+                </p>
+              </div>
+              <%= link_to "Create workspace", new_workspace_path, class: "btn border-0 bg-base-100 text-primary hover:bg-base-200" %>
+            </div>
+          </article>
+        </section>
+
+        <section class="card border border-base-200 bg-base-100 shadow-sm">
+          <div class="card-body gap-6 p-6 sm:p-8">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 class="text-xl font-bold">Recently collected</h2>
+                <p class="mt-1 text-sm text-base-content/60">Latest bookmarks captured across your workspaces.</p>
+              </div>
+              <span class="badge badge-ghost">Bookmark capture coming soon</span>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="table">
+                <thead>
+                  <tr class="text-xs uppercase tracking-widest text-base-content/50">
+                    <th>Page</th>
+                    <th>Workspace</th>
+                    <th>Captured</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td colspan="4">
+                      <div class="py-10 text-center">
+                        <p class="font-semibold">No bookmarks collected yet</p>
+                        <p class="mt-2 text-sm text-base-content/55">
+                          Once browser capture is connected, saved pages will appear here.
+                        </p>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+<% end %>

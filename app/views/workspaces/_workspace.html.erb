@@ -1,37 +1,26 @@
-<div id="<%= dom_id workspace %>">
-  <div>
-    <strong>Name:</strong>
-    <%= workspace.name %>
-  </div>
+<article id="<%= dom_id workspace %>" class="card border border-base-200 bg-base-100 transition hover:border-primary/25 hover:shadow-sm">
+  <div class="card-body gap-5 p-5">
+    <div class="flex items-start justify-between gap-3">
+      <span class="flex size-11 items-center justify-center rounded-lg bg-primary/10 text-lg font-bold text-primary">
+        <%= workspace.name.to_s.first&.upcase || "W" %>
+      </span>
+      <% if workspace.pinned? %>
+        <span class="badge badge-primary badge-soft badge-sm">Pinned</span>
+      <% else %>
+        <span class="badge badge-ghost badge-sm"><%= workspace.visibility.presence&.humanize || "Private" %></span>
+      <% end %>
+    </div>
 
-  <div>
-    <strong>Description:</strong>
-    <%= workspace.description %>
-  </div>
+    <div>
+      <h3 class="text-lg font-semibold"><%= workspace.name.presence || "Untitled workspace" %></h3>
+      <p class="mt-2 line-clamp-2 min-h-10 text-sm text-base-content/55">
+        <%= workspace.description.presence || "Ready for bookmarks and captured browser sessions." %>
+      </p>
+    </div>
 
-  <div>
-    <strong>Icon:</strong>
-    <%= workspace.icon %>
+    <div class="flex items-center justify-between border-t border-base-200 pt-4">
+      <p class="text-xs text-base-content/45">Updated <%= time_ago_in_words(workspace.updated_at) %> ago</p>
+      <%= link_to "Open", workspace, class: "btn btn-ghost btn-sm text-primary" %>
+    </div>
   </div>
-
-  <div>
-    <strong>Color:</strong>
-    <%= workspace.color %>
-  </div>
-
-  <div>
-    <strong>Visibility:</strong>
-    <%= workspace.visibility %>
-  </div>
-
-  <div>
-    <strong>Sort order:</strong>
-    <%= workspace.sort_order %>
-  </div>
-
-  <div>
-    <strong>Pinned:</strong>
-    <%= workspace.pinned %>
-  </div>
-
-</div>
+</article>

@@ -1,52 +1,63 @@
-<%= form_with(model: workspace) do |form| %>
+<%= form_with(model: workspace, class: "space-y-7") do |form| %>
   <% if workspace.errors.any? %>
-    <div style="color: red">
-      <h2><%= pluralize(workspace.errors.count, "error") %> prohibited this workspace from being saved:</h2>
-
-      <ul>
-        <% workspace.errors.each do |error| %>
-          <li><%= error.full_message %></li>
-        <% end %>
-      </ul>
+    <div role="alert" class="alert alert-error items-start">
+      <svg class="mt-0.5 size-5 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 8v5M12 17v.1"/><path d="M10.3 4.2 2.7 17.5A2 2 0 0 0 4.4 20h15.2a2 2 0 0 0 1.7-2.5L13.7 4.2a2 2 0 0 0-3.4 0Z"/>
+      </svg>
+      <div>
+        <p class="font-semibold"><%= pluralize(workspace.errors.count, "error") %> prevented this workspace from being saved.</p>
+        <ul class="mt-2 list-disc space-y-1 pl-5 text-sm">
+          <% workspace.errors.each do |error| %>
+            <li><%= error.full_message %></li>
+          <% end %>
+        </ul>
+      </div>
     </div>
   <% end %>
 
-  <div>
-    <%= form.label :name, style: "display: block" %>
-    <%= form.text_field :name %>
+  <div class="grid gap-6 sm:grid-cols-2">
+    <fieldset class="fieldset sm:col-span-2">
+      <%= form.label :name, "Workspace name", class: "fieldset-legend" %>
+      <%= form.text_field :name, class: "input w-full", placeholder: "Product research" %>
+      <p class="label text-base-content/50">A clear name for this collection.</p>
+    </fieldset>
+
+    <fieldset class="fieldset sm:col-span-2">
+      <%= form.label :description, class: "fieldset-legend" %>
+      <%= form.textarea :description, class: "textarea h-28 w-full", placeholder: "Links, sessions, and notes for this project..." %>
+    </fieldset>
+
+    <fieldset class="fieldset">
+      <%= form.label :icon, class: "fieldset-legend" %>
+      <%= form.text_field :icon, class: "input w-full", placeholder: "folder" %>
+    </fieldset>
+
+    <fieldset class="fieldset">
+      <%= form.label :color, class: "fieldset-legend" %>
+      <%= form.text_field :color, class: "input w-full", placeholder: "indigo" %>
+    </fieldset>
+
+    <fieldset class="fieldset">
+      <%= form.label :visibility, class: "fieldset-legend" %>
+      <%= form.text_field :visibility, class: "input w-full", placeholder: "private" %>
+    </fieldset>
+
+    <fieldset class="fieldset">
+      <%= form.label :sort_order, class: "fieldset-legend" %>
+      <%= form.number_field :sort_order, class: "input w-full", placeholder: "0" %>
+    </fieldset>
+
+    <label class="flex cursor-pointer items-center justify-between rounded-xl border border-base-300 px-4 py-4 sm:col-span-2">
+      <span>
+        <span class="block font-medium">Pin workspace</span>
+        <span class="block text-sm text-base-content/55">Pinned workspaces are listed first.</span>
+      </span>
+      <%= form.checkbox :pinned, class: "toggle toggle-primary" %>
+    </label>
   </div>
 
-  <div>
-    <%= form.label :description, style: "display: block" %>
-    <%= form.textarea :description %>
-  </div>
-
-  <div>
-    <%= form.label :icon, style: "display: block" %>
-    <%= form.text_field :icon %>
-  </div>
-
-  <div>
-    <%= form.label :color, style: "display: block" %>
-    <%= form.text_field :color %>
-  </div>
-
-  <div>
-    <%= form.label :visibility, style: "display: block" %>
-    <%= form.text_field :visibility %>
-  </div>
-
-  <div>
-    <%= form.label :sort_order, style: "display: block" %>
-    <%= form.number_field :sort_order %>
-  </div>
-
-  <div>
-    <%= form.label :pinned, style: "display: block" %>
-    <%= form.checkbox :pinned %>
-  </div>
-
-  <div>
-    <%= form.submit %>
+  <div class="flex flex-col-reverse gap-3 border-t border-base-200 pt-6 sm:flex-row sm:justify-end">
+    <%= link_to "Cancel", workspace.persisted? ? workspace_path(workspace) : workspaces_path, class: "btn btn-ghost" %>
+    <%= form.submit class: "btn btn-primary px-8" %>
   </div>
 <% end %>

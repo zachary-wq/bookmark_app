@@ -1,11 +1,16 @@
-<% content_for :title, "New workspace" %>
+<% content_for :title, "Create workspace | LinkNest" %>
 
-<h1>New workspace</h1>
+<%= render layout: "shared/authenticated_shell", locals: { active_page: :workspaces, page_label: "Workspaces" } do %>
+  <section class="space-y-3">
+    <%= link_to "Back to workspaces", workspaces_path, class: "link link-hover text-sm text-base-content/55" %>
+    <p class="text-xs font-bold uppercase tracking-[0.24em] text-primary">New collection</p>
+    <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">Create workspace</h1>
+    <p class="max-w-2xl text-lg text-base-content/65">Create a focused place for bookmarks and browser sessions.</p>
+  </section>
 
-<%= render "form", workspace: @workspace %>
-
-<br>
-
-<div>
-  <%= link_to "Back to workspaces", workspaces_path %>
-</div>
+  <section class="card max-w-3xl border border-base-200 bg-base-100 shadow-sm">
+    <div class="card-body p-6 sm:p-8">
+      <%= render "form", workspace: @workspace %>
+    </div>
+  </section>
+<% end %>

@@ -14,8 +14,11 @@ class DashboardsControllerTest < ActionDispatch::IntegrationTest
 
     assert_response :success
     assert_select "title", /Dashboard/
-    assert_select "h1", "Your bookmark dashboard"
+    assert_select "h1", "Welcome back, One."
+    assert_select "[data-testid=?]", "workspace-count", text: "1"
+    assert_select "a[href=?]", workspaces_path, minimum: 1
+    assert_select "a[href=?]", workspace_path(workspaces(:one)), text: /MyString/
     assert_select "form[action=?]", session_path
-    assert_select "input[disabled][placeholder=?]", "Search will be available with bookmarks"
+    assert_select "input[disabled][placeholder=?]", "Search bookmarks and workspaces"
   end
 end

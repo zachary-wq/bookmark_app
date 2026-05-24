@@ -1,16 +1,68 @@
-<p style="color: green"><%= notice %></p>
+<% content_for :title, "Workspaces | LinkNest" %>
 
-<% content_for :title, "Workspaces" %>
-
-<h1>Workspaces</h1>
-
-<div id="workspaces">
-  <% @workspaces.each do |workspace| %>
-    <%= render workspace %>
-    <p>
-      <%= link_to "Show this workspace", workspace %>
-    </p>
+<%= render layout: "shared/authenticated_shell", locals: { active_page: :workspaces, page_label: "Workspaces" } do %>
+  <% if notice.present? %>
+    <div role="alert" class="alert alert-success shadow-sm">
+      <span><%= notice %></span>
+    </div>
   <% end %>
-</div>
 
-<%= link_to "New workspace", new_workspace_path %>
+  <section class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+    <div class="space-y-3">
+      <p class="text-xs font-bold uppercase tracking-[0.24em] text-primary">Collections</p>
+      <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">Workspaces</h1>
+      <p class="max-w-2xl text-lg text-base-content/65">
+        Organize bookmarks, browser sessions, and project research into focused collections.
+      </p>
+    </div>
+    <%= link_to "Create workspace", new_workspace_path, class: "btn btn-primary px-7 shadow-lg shadow-primary/15" %>
+  </section>
+
+  <section class="grid gap-4 sm:grid-cols-3" aria-label="Workspace summary">
+    <article class="card border border-base-200 bg-base-100 shadow-sm">
+      <div class="card-body gap-2 p-6">
+        <p class="text-xs font-semibold uppercase tracking-widest text-base-content/50">Total workspaces</p>
+        <p class="text-3xl font-bold"><%= @workspaces.size %></p>
+        <p class="text-sm text-base-content/55">Your project collections.</p>
+      </div>
+    </article>
+    <article class="card border border-base-200 bg-base-100 shadow-sm">
+      <div class="card-body gap-2 p-6">
+        <p class="text-xs font-semibold uppercase tracking-widest text-base-content/50">Pinned</p>
+        <p class="text-3xl font-bold"><%= @workspaces.count(&:pinned?) %></p>
+        <p class="text-sm text-base-content/55">Quick access workspaces.</p>
+      </div>
+    </article>
+    <article class="card border border-base-200 bg-base-100 shadow-sm">
+      <div class="card-body gap-2 p-6">
+        <p class="text-xs font-semibold uppercase tracking-widest text-base-content/50">Inbox capture</p>
+        <p class="text-3xl font-bold">Soon</p>
+        <p class="text-sm text-base-content/55">Bookmark organization follows next.</p>
+      </div>
+    </article>
+  </section>
+
+  <section class="card border border-base-200 bg-base-100 shadow-sm">
+    <div class="card-body gap-6 p-6 sm:p-8">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h2 class="text-xl font-bold">All workspaces</h2>
+          <p class="mt-1 text-sm text-base-content/55">Pinned collections appear first.</p>
+        </div>
+        <span class="badge badge-ghost"><%= pluralize(@workspaces.size, "workspace") %></span>
+      </div>
+
+      <% if @workspaces.any? %>
+        <div id="workspaces" class="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+          <%= render @workspaces %>
+        </div>
+      <% else %>
+        <div class="rounded-xl border border-dashed border-base-300 bg-base-200/50 px-5 py-14 text-center">
+          <p class="text-lg font-semibold">No workspaces yet</p>
+          <p class="mt-2 text-sm text-base-content/60">Create a collection to organize your first project.</p>
+          <%= link_to "Create workspace", new_workspace_path, class: "btn btn-primary btn-sm mt-6" %>
+        </div>
+      <% end %>
+    </div>
+  </section>
+<% end %>

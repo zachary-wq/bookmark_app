@@ -1,10 +1,70 @@
-<p style="color: green"><%= notice %></p>
+<% content_for :title, "#{@workspace.name.presence || "Workspace"} | LinkNest" %>
 
-<%= render @workspace %>
+<%= render layout: "shared/authenticated_shell", locals: { active_page: :workspaces, page_label: "Workspaces" } do %>
+  <% if notice.present? %>
+    <div role="alert" class="alert alert-success shadow-sm">
+      <span><%= notice %></span>
+    </div>
+  <% end %>
 
-<div>
-  <%= link_to "Edit this workspace", edit_workspace_path(@workspace) %> |
-  <%= link_to "Back to workspaces", workspaces_path %>
+  <section class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+    <div class="space-y-3">
+      <%= link_to "Back to workspaces", workspaces_path, class: "link link-hover text-sm text-base-content/55" %>
+      <p class="text-xs font-bold uppercase tracking-[0.24em] text-primary">Workspace</p>
+      <h1 class="text-3xl font-bold tracking-tight sm:text-4xl"><%= @workspace.name.presence || "Untitled workspace" %></h1>
+      <p class="max-w-xl text-lg text-base-content/65">
+        <%= @workspace.description.presence || "A dedicated collection ready for bookmarks and saved browser sessions." %>
+      </p>
+    </div>
+    <div class="flex flex-col gap-3 sm:flex-row">
+      <%= link_to "Edit workspace", edit_workspace_path(@workspace), class: "btn btn-outline border-base-300 bg-base-100" %>
+      <%= button_to "Delete", @workspace, method: :delete, class: "btn btn-error btn-outline", form: { data: { turbo_confirm: "Delete this workspace?" } } %>
+    </div>
+  </section>
 
-  <%= button_to "Destroy this workspace", @workspace, method: :delete %>
-</div>
+  <section class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
+    <article class="card border border-base-200 bg-base-100 shadow-sm">
+      <div class="card-body gap-6 p-6 sm:p-8">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <h2 class="text-xl font-bold">Workspace details</h2>
+            <p class="mt-1 text-sm text-base-content/55">Organization and visibility settings.</p>
+          </div>
+          <% if @workspace.pinned? %>
+            <span class="badge badge-primary badge-soft">Pinned</span>
+          <% end %>
+        </div>
+
+        <dl class="grid gap-5 sm:grid-cols-2">
+          <div class="rounded-xl bg-base-200/55 p-4">
+            <dt class="text-xs font-semibold uppercase tracking-widest text-base-content/45">Visibility</dt>
+            <dd class="mt-2 font-medium"><%= @workspace.visibility.presence&.humanize || "Private" %></dd>
+          </div>
+          <div class="rounded-xl bg-base-200/55 p-4">
+            <dt class="text-xs font-semibold uppercase tracking-widest text-base-content/45">Sort order</dt>
+            <dd class="mt-2 font-medium"><%= @workspace.sort_order || 0 %></dd>
+          </div>
+          <div class="rounded-xl bg-base-200/55 p-4">
+            <dt class="text-xs font-semibold uppercase tracking-widest text-base-content/45">Icon</dt>
+            <dd class="mt-2 font-medium"><%= @workspace.icon.presence || "Not configured" %></dd>
+          </div>
+          <div class="rounded-xl bg-base-200/55 p-4">
+            <dt class="text-xs font-semibold uppercase tracking-widest text-base-content/45">Color</dt>
+            <dd class="mt-2 font-medium"><%= @workspace.color.presence || "Not configured" %></dd>
+          </div>
+        </dl>
+      </div>
+    </article>
+
+    <article class="card border border-base-200 bg-base-100 shadow-sm">
+      <div class="card-body gap-5 p-6">
+        <h2 class="text-lg font-bold">Collection status</h2>
+        <div class="rounded-xl border border-dashed border-base-300 bg-base-200/45 p-6 text-center">
+          <p class="font-semibold">No bookmarks yet</p>
+          <p class="mt-2 text-sm text-base-content/55">Bookmark trees and Inbox items will be shown here.</p>
+        </div>
+        <span class="badge badge-ghost self-start">Coming soon</span>
+      </div>
+    </article>
+  </section>
+<% end %>
