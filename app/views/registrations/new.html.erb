@@ -1,25 +1,62 @@
 <% content_for :title, "Create account | Bookmark App" %>
 
 <div class="hero min-h-screen bg-base-200">
-  <div class="hero-content w-full">
-    <div class="card card-border bg-base-100 w-full max-w-md shadow-xl">
+  <div class="hero-content flex-col lg:flex-row gap-12 lg:gap-24">
+    <div class="text-center lg:text-left max-w-lg">
+      <h1 class="text-5xl font-bold text-secondary mb-6">Join Us Today!</h1>
+      <p class="text-xl text-base-content/70 leading-relaxed">
+        Start saving and organizing your bookmarks in seconds. It's free, fast, and secure. Join thousands of users who trust Bookmark App for their knowledge management.
+      </p>
+      <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-4 hidden lg:grid">
+        <div class="flex items-center gap-3">
+          <div class="bg-secondary/10 p-2 rounded-lg">
+            <svg xmlns="http://www.w3.org/2001/svg" class="h-6 w-6 text-secondary" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
+          </div>
+          <span class="font-medium">Unlimited bookmarks</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="bg-secondary/10 p-2 rounded-lg">
+            <svg xmlns="http://www.w3.org/2001/svg" class="h-6 w-6 text-secondary" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>
+          </div>
+          <span class="font-medium">End-to-end encryption</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="bg-secondary/10 p-2 rounded-lg">
+            <svg xmlns="http://www.w3.org/2001/svg" class="h-6 w-6 text-secondary" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
+          </div>
+          <span class="font-medium">Real-time sync</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="bg-secondary/10 p-2 rounded-lg">
+            <svg xmlns="http://www.w3.org/2001/svg" class="h-6 w-6 text-secondary" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" /></svg>
+          </div>
+          <span class="font-medium">Team collaboration</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card card-border bg-base-100 w-full max-w-md shadow-2xl">
       <div class="card-body gap-6">
-        <div class="space-y-2">
-          <h1 class="card-title text-2xl">Create account</h1>
-          <p class="text-base-content/70">Start saving and organizing your bookmarks.</p>
+        <div class="flex justify-between items-center">
+          <h2 class="card-title text-2xl font-bold">Create account</h2>
+          <div class="badge badge-secondary badge-soft px-3 py-1">Free Plan</div>
         </div>
 
         <% if flash[:alert] %>
           <div role="alert" class="alert alert-error alert-soft">
+            <svg xmlns="http://www.w3.org/2001/svg" class="stroke-current shrink-0 h-6 w-6" fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
             <span><%= flash[:alert] %></span>
           </div>
         <% end %>
 
         <% if @user.errors.any? %>
           <div role="alert" class="alert alert-error alert-soft">
-            <div>
-              <p class="font-semibold">Could not create account</p>
-              <ul class="mt-1 list-inside list-disc text-sm">
+            <div class="w-full">
+              <p class="font-bold flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2001/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd" /></svg>
+                Could not create account
+              </p>
+              <ul class="mt-2 list-inside list-disc text-sm opacity-80">
                 <% @user.errors.full_messages.each do |message| %>
                   <li><%= message %></li>
                 <% end %>
@@ -28,28 +65,38 @@
           </div>
         <% end %>
 
-        <%= form_with model: @user, url: registration_path, class: "space-y-4" do |form| %>
-          <fieldset class="fieldset">
-            <%= form.label :email_address, "Email address", class: "fieldset-legend" %>
-            <%= form.email_field :email_address, required: true, autofocus: true, autocomplete: "username", placeholder: "you@example.com", class: "input w-full" %>
-          </fieldset>
+        <%= form_with model: @user, url: registration_path, class: "space-y-6" do |form| %>
+          <div class="form-control">
+            <label class="floating-label">
+              <%= form.email_field :email_address, required: true, autofocus: true, autocomplete: "username", placeholder: "you@example.com", class: "input validator w-full" %>
+              <span>Email address</span>
+            </label>
+            <p class="validator-hint">Please enter a valid email address</p>
+          </div>
 
-          <fieldset class="fieldset">
-            <%= form.label :password, "Password", class: "fieldset-legend" %>
-            <%= form.password_field :password, required: true, autocomplete: "new-password", placeholder: "Create a password", maxlength: 72, class: "input w-full" %>
-          </fieldset>
+          <div class="form-control">
+            <label class="floating-label">
+              <%= form.password_field :password, required: true, autocomplete: "new-password", placeholder: "Create a password", maxlength: 72, class: "input validator w-full", minlength: 8 %>
+              <span>Password</span>
+            </label>
+            <p class="validator-hint">Password must be at least 8 characters</p>
+          </div>
 
-          <fieldset class="fieldset">
-            <%= form.label :password_confirmation, "Confirm password", class: "fieldset-legend" %>
-            <%= form.password_field :password_confirmation, required: true, autocomplete: "new-password", placeholder: "Confirm your password", maxlength: 72, class: "input w-full" %>
-          </fieldset>
+          <div class="form-control">
+            <label class="floating-label">
+              <%= form.password_field :password_confirmation, required: true, autocomplete: "new-password", placeholder: "Confirm your password", maxlength: 72, class: "input validator w-full" %>
+              <span>Confirm password</span>
+            </label>
+            <p class="validator-hint">Please confirm your password</p>
+          </div>
 
-          <%= form.submit "Create account", class: "btn btn-primary btn-block" %>
+          <%= form.submit "Create account", class: "btn btn-secondary btn-block shadow-lg" %>
         <% end %>
 
+        <div class="divider text-xs text-base-content/40">ALREADY HAVE AN ACCOUNT?</div>
+
         <p class="text-center text-sm text-base-content/70">
-          Already have an account?
-          <%= link_to "Sign in", new_session_path, class: "link link-primary" %>
+          <%= link_to "Sign in to your account", new_session_path, class: "link link-secondary font-semibold" %>
         </p>
       </div>
     </div>
