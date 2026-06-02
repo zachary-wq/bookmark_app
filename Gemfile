@@ -99,6 +99,13 @@ gem "money"
 
 gem "vite_rails"
 
+# Local Time makes it easy to display times and dates to users in their local time. 
+gem "local_time"
+
+gem "recaptcha"
+
+gem 'rails-i18n', '~> 8.1.0' # For Rails >= 8.1.0
+
 group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
   gem "debug", platforms: %i[ mri windows ], require: "debug/prelude"
@@ -111,6 +118,9 @@ group :development, :test do
 
   # Omakase Ruby styling [https://github.com/rails/rubocop-rails-omakase/]
   gem "rubocop-rails-omakase", require: false
+
+  # Active Record Doctor helps to keep the database in a good shape.
+  gem 'active_record_doctor'
 end
 
 group :development do
@@ -140,6 +150,12 @@ group :development do
   # gem "annotate", git: "https://github.com/ctran/annotate_models.git"
   # https://github.com/drwl/annotaterb
   gem "annotaterb"
+
+  # Brakeman is a static analysis tool which checks Ruby on Rails applications for security vulnerabilities.
+  gem 'brakeman', require: false
+
+  # rails_best_practices is a code metric tool to check the quality of Rails code.
+  gem 'rails_best_practices', require: false
 end
 
 group :test do

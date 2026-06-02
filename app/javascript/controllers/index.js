@@ -4,5 +4,15 @@
 
 import { application } from "./application"
 
+
 import HelloController from "./hello_controller"
+
+import CharacterCounter from "@stimulus-components/character-counter"
+
+
+//  stimulus-components start
+application.register("character-counter", CharacterCounter)
+
+// stimulus-components end
+
 application.register("hello", HelloController)
