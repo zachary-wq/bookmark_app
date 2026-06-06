@@ -1,26 +1,41 @@
-<article id="<%= dom_id workspace %>" class="card border border-base-200 bg-base-100 transition hover:border-primary/25 hover:shadow-sm">
-  <div class="card-body gap-5 p-5">
-    <div class="flex items-start justify-between gap-3">
-      <span class="flex size-11 items-center justify-center rounded-lg bg-primary/10 text-lg font-bold text-primary">
-        <%= workspace.name.to_s.first&.upcase || "W" %>
-      </span>
+<article id="<%= dom_id workspace %>" class="group grid grid-cols-[auto_1fr_auto] items-center gap-md rounded-lg border border-outline-variant/10 bg-surface-container-low p-3 transition-all hover:border-primary/30 hover:bg-surface-container">
+  <div class="flex size-8 shrink-0 items-center justify-center rounded bg-primary-container/20 shadow-sm">
+    <span class="material-symbols-outlined text-[18px] text-primary">folder_open</span>
+  </div>
+
+  <div class="min-w-0 py-1">
+    <div class="mb-1 flex items-center gap-2">
+      <h3 class="truncate font-body-md font-medium text-on-surface transition-colors group-hover:text-primary">
+        <%= workspace.name.presence || "Untitled workspace" %>
+      </h3>
       <% if workspace.pinned? %>
-        <span class="badge badge-primary badge-soft badge-sm">Pinned</span>
+        <span class="rounded border border-secondary/20 bg-secondary/10 px-1.5 py-0.5 text-[9px] font-bold uppercase text-secondary">Pinned</span>
       <% else %>
-        <span class="badge badge-ghost badge-sm"><%= workspace.visibility.presence&.humanize || "Private" %></span>
+        <span class="rounded border border-outline-variant/10 bg-surface-variant/50 px-1.5 py-0.5 text-[9px] font-bold uppercase text-on-surface-variant"><%= workspace.visibility.presence&.humanize || "Private" %></span>
       <% end %>
     </div>
-
-    <div>
-      <h3 class="text-lg font-semibold"><%= workspace.name.presence || "Untitled workspace" %></h3>
-      <p class="mt-2 line-clamp-2 min-h-10 text-sm text-base-content/55">
+    <div class="flex items-center gap-3 text-[12px]">
+      <p class="max-w-[250px] truncate font-code-ui text-on-surface-variant">
         <%= workspace.description.presence || "Ready for bookmarks and captured browser sessions." %>
       </p>
+      <p class="hidden truncate border-l border-outline-variant/20 pl-3 font-body-sm text-on-surface-variant/70 md:block">
+        Sort <%= workspace.sort_order || 0 %> · <%= workspace.color.presence || "Default" %>
+      </p>
     </div>
+  </div>
 
-    <div class="flex items-center justify-between border-t border-base-200 pt-4">
-      <p class="text-xs text-base-content/45">Updated <%= time_ago_in_words(workspace.updated_at) %> ago</p>
-      <%= link_to "Open", workspace, class: "btn btn-ghost btn-sm text-primary" %>
+  <div class="relative flex items-center justify-end gap-sm">
+    <div class="action-buttons absolute right-20 flex gap-1 rounded border border-outline-variant/10 bg-surface-container p-1 shadow-md">
+      <%= link_to edit_workspace_path(workspace), class: "rounded p-1 text-on-surface-variant transition-colors hover:bg-primary/10 hover:text-primary", title: "Edit" do %>
+        <span class="material-symbols-outlined text-[16px]">edit</span>
+      <% end %>
+      <%= button_to workspace, method: :delete, class: "rounded p-1 text-on-surface-variant transition-colors hover:bg-error/10 hover:text-error", form: { data: { turbo_confirm: "Delete this workspace?" } }, title: "Delete" do %>
+        <span class="material-symbols-outlined text-[16px]">delete</span>
+      <% end %>
     </div>
+    <span class="w-[70px] text-right font-code-ui text-[12px] text-on-surface-variant"><%= time_ago_in_words(workspace.updated_at) %></span>
+    <%= link_to workspace, class: "rounded p-1.5 text-on-surface-variant transition-colors hover:bg-primary/5 hover:text-primary", title: "Open" do %>
+      <span class="material-symbols-outlined text-[18px]">open_in_new</span>
+    <% end %>
   </div>
 </article>

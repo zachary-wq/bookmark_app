@@ -1,12 +1,10 @@
-<%= form_with(model: workspace, class: "space-y-7") do |form| %>
+<%= form_with(model: workspace, class: "space-y-lg") do |form| %>
   <% if workspace.errors.any? %>
-    <div role="alert" class="alert alert-error items-start">
-      <svg class="mt-0.5 size-5 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <path d="M12 8v5M12 17v.1"/><path d="M10.3 4.2 2.7 17.5A2 2 0 0 0 4.4 20h15.2a2 2 0 0 0 1.7-2.5L13.7 4.2a2 2 0 0 0-3.4 0Z"/>
-      </svg>
+    <div role="alert" class="flex items-start gap-sm border border-error/30 bg-error/10 p-md text-error">
+      <span class="material-symbols-outlined mt-[2px] text-[18px]">warning</span>
       <div>
-        <p class="font-semibold"><%= pluralize(workspace.errors.count, "error") %> prevented this workspace from being saved.</p>
-        <ul class="mt-2 list-disc space-y-1 pl-5 text-sm">
+        <p class="font-body-md font-bold"><%= pluralize(workspace.errors.count, "error") %> prevented this workspace from being saved.</p>
+        <ul class="mt-sm list-disc space-y-xs pl-md font-body-sm text-on-surface">
           <% workspace.errors.each do |error| %>
             <li><%= error.full_message %></li>
           <% end %>
@@ -15,49 +13,49 @@
     </div>
   <% end %>
 
-  <div class="grid gap-6 sm:grid-cols-2">
-    <fieldset class="fieldset sm:col-span-2">
-      <%= form.label :name, "Workspace name", class: "fieldset-legend" %>
-      <%= form.text_field :name, class: "input w-full", placeholder: "Product research" %>
-      <p class="label text-base-content/50">A clear name for this collection.</p>
+  <div class="grid gap-md sm:grid-cols-2">
+    <fieldset class="space-y-xs sm:col-span-2">
+      <%= form.label :name, "Workspace name", class: "block font-label-caps text-label-caps uppercase text-on-surface-variant" %>
+      <%= form.text_field :name, class: "w-full border border-outline-variant bg-surface-container-low px-md py-sm font-body-md text-on-surface placeholder:text-on-surface-variant/50 focus:border-primary focus:ring-1 focus:ring-primary", placeholder: "Browser Plugin Project" %>
+      <p class="font-body-sm text-on-surface-variant">A clear name for this collection.</p>
     </fieldset>
 
-    <fieldset class="fieldset sm:col-span-2">
-      <%= form.label :description, class: "fieldset-legend" %>
-      <%= form.textarea :description, class: "textarea h-28 w-full", placeholder: "Links, sessions, and notes for this project..." %>
+    <fieldset class="space-y-xs sm:col-span-2">
+      <%= form.label :description, class: "block font-label-caps text-label-caps uppercase text-on-surface-variant" %>
+      <%= form.textarea :description, class: "h-28 w-full border border-outline-variant bg-surface-container-low px-md py-sm font-body-md text-on-surface placeholder:text-on-surface-variant/50 focus:border-primary focus:ring-1 focus:ring-primary", placeholder: "Links, sessions, and notes for this project..." %>
     </fieldset>
 
-    <fieldset class="fieldset">
-      <%= form.label :icon, class: "fieldset-legend" %>
-      <%= form.text_field :icon, class: "input w-full", placeholder: "folder" %>
+    <fieldset class="space-y-xs">
+      <%= form.label :icon, class: "block font-label-caps text-label-caps uppercase text-on-surface-variant" %>
+      <%= form.text_field :icon, class: "w-full border border-outline-variant bg-surface-container-low px-md py-sm font-body-md text-on-surface placeholder:text-on-surface-variant/50 focus:border-primary focus:ring-1 focus:ring-primary", placeholder: "folder_open" %>
     </fieldset>
 
-    <fieldset class="fieldset">
-      <%= form.label :color, class: "fieldset-legend" %>
-      <%= form.text_field :color, class: "input w-full", placeholder: "indigo" %>
+    <fieldset class="space-y-xs">
+      <%= form.label :color, class: "block font-label-caps text-label-caps uppercase text-on-surface-variant" %>
+      <%= form.text_field :color, class: "w-full border border-outline-variant bg-surface-container-low px-md py-sm font-body-md text-on-surface placeholder:text-on-surface-variant/50 focus:border-primary focus:ring-1 focus:ring-primary", placeholder: "primary" %>
     </fieldset>
 
-    <fieldset class="fieldset">
-      <%= form.label :visibility, class: "fieldset-legend" %>
-      <%= form.text_field :visibility, class: "input w-full", placeholder: "private" %>
+    <fieldset class="space-y-xs">
+      <%= form.label :visibility, class: "block font-label-caps text-label-caps uppercase text-on-surface-variant" %>
+      <%= form.text_field :visibility, class: "w-full border border-outline-variant bg-surface-container-low px-md py-sm font-body-md text-on-surface placeholder:text-on-surface-variant/50 focus:border-primary focus:ring-1 focus:ring-primary", placeholder: "private" %>
     </fieldset>
 
-    <fieldset class="fieldset">
-      <%= form.label :sort_order, class: "fieldset-legend" %>
-      <%= form.number_field :sort_order, class: "input w-full", placeholder: "0" %>
+    <fieldset class="space-y-xs">
+      <%= form.label :sort_order, class: "block font-label-caps text-label-caps uppercase text-on-surface-variant" %>
+      <%= form.number_field :sort_order, class: "w-full border border-outline-variant bg-surface-container-low px-md py-sm font-body-md text-on-surface placeholder:text-on-surface-variant/50 focus:border-primary focus:ring-1 focus:ring-primary", placeholder: "0" %>
     </fieldset>
 
-    <label class="flex cursor-pointer items-center justify-between rounded-xl border border-base-300 px-4 py-4 sm:col-span-2">
+    <label class="flex cursor-pointer items-center justify-between border border-outline-variant bg-surface-container-low px-md py-sm sm:col-span-2">
       <span>
-        <span class="block font-medium">Pin workspace</span>
-        <span class="block text-sm text-base-content/55">Pinned workspaces are listed first.</span>
+        <span class="block font-body-md font-medium text-on-surface">Pin workspace</span>
+        <span class="block font-body-sm text-on-surface-variant">Pinned workspaces are listed first.</span>
       </span>
-      <%= form.checkbox :pinned, class: "toggle toggle-primary" %>
+      <%= form.checkbox :pinned, class: "size-5 border-outline-variant bg-surface text-primary focus:ring-primary" %>
     </label>
   </div>
 
-  <div class="flex flex-col-reverse gap-3 border-t border-base-200 pt-6 sm:flex-row sm:justify-end">
-    <%= link_to "Cancel", workspace.persisted? ? workspace_path(workspace) : workspaces_path, class: "btn btn-ghost" %>
-    <%= form.submit class: "btn btn-primary px-8" %>
+  <div class="flex flex-col-reverse gap-sm border-t border-outline-variant pt-md sm:flex-row sm:justify-end">
+    <%= link_to "Cancel", workspace.persisted? ? workspace_path(workspace) : workspaces_path, class: "border border-outline-variant px-md py-sm font-body-md text-on-surface-variant transition-colors hover:bg-surface-container-highest hover:text-primary" %>
+    <%= form.submit class: "cursor-pointer bg-primary px-md py-sm font-body-md font-bold text-on-primary transition-opacity hover:opacity-90" %>
   </div>
 <% end %>

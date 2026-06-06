@@ -21,10 +21,21 @@ class WorkspacesControllerTest < ActionDispatch::IntegrationTest
     assert_select "title", /Workspaces/
     assert_select "h1", "Workspaces"
     assert_select "nav[aria-label=?]", "Workspace navigation" do
-      assert_select "a[href=?]", workspaces_path, text: /Workspaces/
+      assert_select "a[href=?]", workspaces_path, text: /Workspace/
     end
     assert_select "#workspace_#{@workspace.id}", text: /MyString/
     assert_select "#workspace_#{workspaces(:two).id}", count: 0
+    assert_select "h3", "Workspace Info"
+  end
+
+  test "index json defaults to current users workspaces" do
+    get workspaces_url(format: :json)
+
+    workspace_ids = JSON.parse(response.body).map { |workspace| workspace["id"] }
+
+    assert_response :success
+    assert_equal users(:one).workspaces.ids.sort, workspace_ids.sort
+    assert_not_includes workspace_ids, workspaces(:two).id
   end
 
   test "should get new" do
@@ -58,7 +69,8 @@ class WorkspacesControllerTest < ActionDispatch::IntegrationTest
 
     assert_response :success
     assert_select "h1", @workspace.name
-    assert_select "a[href=?]", edit_workspace_path(@workspace), text: /Edit workspace/
+    assert_select "a[href=?]", edit_workspace_path(@workspace), text: /Edit/
+    assert_select ".tree-line", minimum: 1
   end
 
   test "should not show another users workspace" do

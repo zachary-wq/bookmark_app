@@ -1,104 +1,142 @@
-<% content_for :title, "Create account | Bookmark App" %>
+<% content_for :title, "Create an Account | LinkNest" %>
 
-<div class="hero min-h-screen bg-base-200">
-  <div class="hero-content flex-col lg:flex-row gap-12 lg:gap-24">
-    <div class="text-center lg:text-left max-w-lg">
-      <h1 class="text-5xl font-bold text-secondary mb-6">Join Us Today!</h1>
-      <p class="text-xl text-base-content/70 leading-relaxed">
-        Start saving and organizing your bookmarks in seconds. It's free, fast, and secure. Join thousands of users who trust Bookmark App for their knowledge management.
-      </p>
-      <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-4 hidden lg:grid">
-        <div class="flex items-center gap-3">
-          <div class="bg-secondary/10 p-2 rounded-lg">
-            <svg xmlns="http://www.w3.org/2001/svg" class="h-6 w-6 text-secondary" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
-          </div>
-          <span class="font-medium">Unlimited bookmarks</span>
+<div class="min-h-screen bg-background text-on-background">
+  <main class="flex min-h-screen flex-col lg:flex-row">
+    <section class="hidden w-1/2 flex-col justify-between overflow-hidden border-r border-outline-variant bg-surface-container p-xl lg:flex">
+      <div>
+        <%= link_to root_path, class: "inline-flex items-center gap-sm text-on-surface" do %>
+          <span class="flex size-9 items-center justify-center rounded bg-secondary-container text-on-secondary-container">
+            <span class="material-symbols-outlined text-[20px]">layers</span>
+          </span>
+          <span class="font-headline-sm text-headline-sm font-bold">LinkNest</span>
+        <% end %>
+      </div>
+
+      <div class="max-w-[520px] space-y-xl">
+        <div>
+          <p class="mb-sm font-label-caps text-label-caps uppercase text-secondary">Workspace onboarding</p>
+          <h2 class="font-headline-lg text-headline-lg text-on-surface">Start organizing your digital workspace</h2>
+          <p class="mt-md font-body-lg text-body-lg text-on-surface-variant">
+            Build a persistent command center for bookmarks, tabs, folders, and collaborative research.
+          </p>
         </div>
-        <div class="flex items-center gap-3">
-          <div class="bg-secondary/10 p-2 rounded-lg">
-            <svg xmlns="http://www.w3.org/2001/svg" class="h-6 w-6 text-secondary" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>
+
+        <div class="grid gap-md">
+          <div class="border border-outline-variant/40 bg-surface-container-low p-md">
+            <span class="material-symbols-outlined mb-sm text-primary">account_tree</span>
+            <h3 class="font-headline-sm text-headline-sm text-on-surface">Unified Link Management</h3>
+            <p class="mt-xs font-body-sm text-on-surface-variant">Collect links, notes, and sessions into one workspace tree.</p>
           </div>
-          <span class="font-medium">End-to-end encryption</span>
-        </div>
-        <div class="flex items-center gap-3">
-          <div class="bg-secondary/10 p-2 rounded-lg">
-            <svg xmlns="http://www.w3.org/2001/svg" class="h-6 w-6 text-secondary" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
+
+          <div class="border border-outline-variant/40 bg-surface-container-low p-md">
+            <span class="material-symbols-outlined mb-sm text-secondary">tab_group</span>
+            <h3 class="font-headline-sm text-headline-sm text-on-surface">Session Snapshots</h3>
+            <p class="mt-xs font-body-sm text-on-surface-variant">Save active windows and restore project context when work resumes.</p>
           </div>
-          <span class="font-medium">Real-time sync</span>
-        </div>
-        <div class="flex items-center gap-3">
-          <div class="bg-secondary/10 p-2 rounded-lg">
-            <svg xmlns="http://www.w3.org/2001/svg" class="h-6 w-6 text-secondary" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" /></svg>
-          </div>
-          <span class="font-medium">Team collaboration</span>
         </div>
       </div>
-    </div>
 
-    <div class="card card-border bg-base-100 w-full max-w-md shadow-2xl">
-      <div class="card-body gap-6">
-        <div class="flex justify-between items-center">
-          <h2 class="card-title text-2xl font-bold">Create account</h2>
-          <div class="badge badge-secondary badge-soft px-3 py-1">Free Plan</div>
+      <div class="grid grid-cols-3 gap-sm border-t border-outline-variant pt-md">
+        <div class="font-code-ui text-code-ui text-on-surface-variant">
+          <span class="block text-primary">24K+</span>
+          <span>saved links</span>
+        </div>
+        <div class="font-code-ui text-code-ui text-on-surface-variant">
+          <span class="block text-secondary">8.2K</span>
+          <span>sessions</span>
+        </div>
+        <div class="font-code-ui text-code-ui text-on-surface-variant">
+          <span class="block text-tertiary">99.9%</span>
+          <span>sync uptime</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="flex min-h-screen flex-1 items-center justify-center px-md py-xl lg:w-1/2">
+      <div class="w-full max-w-[460px]">
+        <div class="mb-xl flex items-center gap-sm lg:hidden">
+          <span class="flex size-9 items-center justify-center rounded bg-secondary-container text-on-secondary-container">
+            <span class="material-symbols-outlined text-[20px]">layers</span>
+          </span>
+          <span class="font-headline-sm text-headline-sm font-bold">LinkNest</span>
+        </div>
+
+        <div class="mb-lg">
+          <h1 class="font-headline-lg text-headline-lg text-on-surface">Create an account</h1>
+          <p class="mt-xs font-body-md text-on-surface-variant">Initialize a private LinkNest workspace.</p>
+        </div>
+
+        <div class="mb-md grid grid-cols-2 gap-sm">
+          <button type="button" class="flex items-center justify-center gap-sm rounded border border-outline-variant bg-surface-container-low px-md py-sm font-body-sm text-on-surface-variant" disabled>
+            <span class="material-symbols-outlined text-[17px]">public</span>
+            <span>Google</span>
+          </button>
+          <button type="button" class="flex items-center justify-center gap-sm rounded border border-outline-variant bg-surface-container-low px-md py-sm font-body-sm text-on-surface-variant" disabled>
+            <span class="material-symbols-outlined text-[17px]">code</span>
+            <span>GitHub</span>
+          </button>
+        </div>
+
+        <div class="mb-md flex items-center gap-md">
+          <span class="h-px flex-1 bg-outline-variant"></span>
+          <span class="font-label-caps text-label-caps uppercase text-on-surface-variant">Email setup</span>
+          <span class="h-px flex-1 bg-outline-variant"></span>
         </div>
 
         <% if flash[:alert] %>
-          <div role="alert" class="alert alert-error alert-soft">
-            <svg xmlns="http://www.w3.org/2001/svg" class="stroke-current shrink-0 h-6 w-6" fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-            <span><%= flash[:alert] %></span>
+          <div role="alert" class="mb-md flex items-start gap-sm border border-error/30 bg-error/10 p-md text-error">
+            <span class="material-symbols-outlined mt-[2px] text-[18px]">warning</span>
+            <span class="font-body-sm"><%= flash[:alert] %></span>
           </div>
         <% end %>
 
         <% if @user.errors.any? %>
-          <div role="alert" class="alert alert-error alert-soft">
-            <div class="w-full">
-              <p class="font-bold flex items-center gap-2">
-                <svg xmlns="http://www.w3.org/2001/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd" /></svg>
-                Could not create account
-              </p>
-              <ul class="mt-2 list-inside list-disc text-sm opacity-80">
-                <% @user.errors.full_messages.each do |message| %>
-                  <li><%= message %></li>
-                <% end %>
-              </ul>
+          <div role="alert" class="mb-md border border-error/30 bg-error/10 p-md text-error">
+            <div class="flex items-center gap-sm font-body-md font-bold">
+              <span class="material-symbols-outlined text-[18px]">error</span>
+              <span>Could not create account</span>
             </div>
+            <ul class="mt-sm list-inside list-disc font-body-sm">
+              <% @user.errors.full_messages.each do |message| %>
+                <li><%= message %></li>
+              <% end %>
+            </ul>
           </div>
         <% end %>
 
-        <%= form_with model: @user, url: registration_path, class: "space-y-6" do |form| %>
-          <div class="form-control">
-            <label class="floating-label">
-              <%= form.email_field :email_address, required: true, autofocus: true, autocomplete: "username", placeholder: "you@example.com", class: "input validator w-full" %>
-              <span>Email address</span>
-            </label>
-            <p class="validator-hint">Please enter a valid email address</p>
-          </div>
+        <%= form_with model: @user, url: registration_path, class: "space-y-md" do |form| %>
+          <fieldset class="space-y-xs">
+            <%= form.label :email_address, "Email Address", class: "block font-body-sm font-medium text-on-surface" %>
+            <%= form.email_field :email_address, required: true, autofocus: true, autocomplete: "username", placeholder: "name@company.com", class: "w-full rounded border border-outline-variant bg-surface-container-low px-md py-sm font-body-md text-on-surface outline-none transition-colors placeholder:text-on-surface-variant/60 focus:border-primary focus:ring-1 focus:ring-primary" %>
+          </fieldset>
 
-          <div class="form-control">
-            <label class="floating-label">
-              <%= form.password_field :password, required: true, autocomplete: "new-password", placeholder: "Create a password", maxlength: 72, class: "input validator w-full", minlength: 8 %>
-              <span>Password</span>
-            </label>
-            <p class="validator-hint">Password must be at least 8 characters</p>
-          </div>
+          <fieldset class="space-y-xs">
+            <%= form.label :password, "Password", class: "block font-body-sm font-medium text-on-surface" %>
+            <%= form.password_field :password, required: true, autocomplete: "new-password", placeholder: "Create a password", maxlength: 72, minlength: 8, class: "w-full rounded border border-outline-variant bg-surface-container-low px-md py-sm font-body-md text-on-surface outline-none transition-colors placeholder:text-on-surface-variant/60 focus:border-primary focus:ring-1 focus:ring-primary" %>
+            <div class="grid grid-cols-4 gap-xs">
+              <span class="h-1 rounded-full bg-primary"></span>
+              <span class="h-1 rounded-full bg-primary/70"></span>
+              <span class="h-1 rounded-full bg-surface-container-highest"></span>
+              <span class="h-1 rounded-full bg-surface-container-highest"></span>
+            </div>
+          </fieldset>
 
-          <div class="form-control">
-            <label class="floating-label">
-              <%= form.password_field :password_confirmation, required: true, autocomplete: "new-password", placeholder: "Confirm your password", maxlength: 72, class: "input validator w-full" %>
-              <span>Confirm password</span>
-            </label>
-            <p class="validator-hint">Please confirm your password</p>
-          </div>
+          <fieldset class="space-y-xs">
+            <%= form.label :password_confirmation, "Confirm Password", class: "block font-body-sm font-medium text-on-surface" %>
+            <%= form.password_field :password_confirmation, required: true, autocomplete: "new-password", placeholder: "Confirm your password", maxlength: 72, class: "w-full rounded border border-outline-variant bg-surface-container-low px-md py-sm font-body-md text-on-surface outline-none transition-colors placeholder:text-on-surface-variant/60 focus:border-primary focus:ring-1 focus:ring-primary" %>
+          </fieldset>
 
-          <%= form.submit "Create account", class: "btn btn-secondary btn-block shadow-lg" %>
+          <button type="submit" class="flex w-full items-center justify-center gap-sm rounded bg-secondary px-md py-sm font-body-md font-bold text-on-secondary shadow-[0_0_20px_rgba(137,206,255,0.15)] transition-colors hover:bg-secondary-fixed hover:text-on-secondary-fixed">
+            <span>Get Started</span>
+            <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+          </button>
         <% end %>
 
-        <div class="divider text-xs text-base-content/40">ALREADY HAVE AN ACCOUNT?</div>
-
-        <p class="text-center text-sm text-base-content/70">
-          <%= link_to "Sign in to your account", new_session_path, class: "link link-secondary font-semibold" %>
+        <p class="mt-lg text-center font-body-sm text-on-surface-variant">
+          Already have an account?
+          <%= link_to "Sign in", new_session_path, class: "font-semibold text-primary transition-colors hover:text-primary-fixed" %>
         </p>
       </div>
-    </div>
-  </div>
+    </section>
+  </main>
 </div>

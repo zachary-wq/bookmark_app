@@ -1,39 +1,96 @@
-<% content_for :title, "Reset password | Bookmark App" %>
+<% content_for :title, "Reset Password | LinkNest" %>
 
-<div class="hero min-h-screen bg-base-200">
-  <div class="hero-content w-full">
-    <div class="card card-border bg-base-100 w-full max-w-md shadow-2xl">
-      <div class="card-body gap-6">
-        <div class="space-y-2">
-          <h2 class="card-title text-2xl font-bold">Forgot your password?</h2>
-          <p class="text-base-content/70">No worries! Enter your email address and we will send you instructions to reset your password.</p>
+<div class="min-h-screen bg-background text-on-background">
+  <main class="flex min-h-screen flex-col lg:flex-row">
+    <section class="hidden w-1/2 flex-col justify-between overflow-hidden border-r border-outline-variant bg-surface-container p-xl lg:flex">
+      <div>
+        <%= link_to root_path, class: "inline-flex items-center gap-sm text-on-surface" do %>
+          <span class="flex size-9 items-center justify-center rounded bg-primary-container text-on-primary-container">
+            <span class="material-symbols-outlined text-[20px]">dataset</span>
+          </span>
+          <span class="font-headline-sm text-headline-sm font-bold">LinkNest</span>
+        <% end %>
+      </div>
+
+      <div class="max-w-[520px] space-y-xl">
+        <div>
+          <p class="mb-sm font-label-caps text-label-caps uppercase text-primary">Account recovery</p>
+          <h1 class="mb-md font-headline-lg text-headline-lg text-on-background">Secure Access &amp; Recovery</h1>
+          <p class="font-body-lg text-body-lg text-on-surface-variant">
+            Restore access to your LinkNest workspace while keeping saved research and sessions protected.
+          </p>
+        </div>
+
+        <div class="space-y-md">
+          <div class="flex gap-md border border-outline-variant/40 bg-surface-container-low p-md">
+            <span class="material-symbols-outlined text-primary">encrypted</span>
+            <div>
+              <h3 class="font-headline-sm text-headline-sm text-on-surface">Encrypted Recovery</h3>
+              <p class="mt-xs font-body-sm text-on-surface-variant">Recovery links are scoped to your account and expire after use.</p>
+            </div>
+          </div>
+
+          <div class="flex gap-md border border-outline-variant/40 bg-surface-container-low p-md">
+            <span class="material-symbols-outlined text-secondary">shield_lock</span>
+            <div>
+              <h3 class="font-headline-sm text-headline-sm text-on-surface">Account Protection</h3>
+              <p class="mt-xs font-body-sm text-on-surface-variant">Password changes immediately rotate workspace credentials.</p>
+            </div>
+          </div>
+
+          <div class="flex gap-md border border-outline-variant/40 bg-surface-container-low p-md">
+            <span class="material-symbols-outlined text-tertiary">devices</span>
+            <div>
+              <h3 class="font-headline-sm text-headline-sm text-on-surface">Cross-device Security</h3>
+              <p class="mt-xs font-body-sm text-on-surface-variant">Keep browser integrations aligned after credentials change.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-sm border-t border-outline-variant pt-md text-body-sm text-on-surface-variant">
+        <span class="material-symbols-outlined text-[18px] text-secondary">mail</span>
+        <span>Recovery instructions are sent only to verified email addresses.</span>
+      </div>
+    </section>
+
+    <section class="flex min-h-screen flex-1 items-center justify-center px-md py-xl lg:w-1/2">
+      <div class="w-full max-w-[440px]">
+        <div class="mb-xl flex items-center gap-sm lg:hidden">
+          <span class="flex size-9 items-center justify-center rounded bg-primary-container text-on-primary-container">
+            <span class="material-symbols-outlined text-[20px]">dataset</span>
+          </span>
+          <span class="font-headline-sm text-headline-sm font-bold">LinkNest</span>
+        </div>
+
+        <div class="mb-lg">
+          <h2 class="font-headline-lg text-headline-lg text-on-surface">Reset Password</h2>
+          <p class="mt-xs font-body-md text-on-surface-variant">Enter your account email to receive a recovery link.</p>
         </div>
 
         <% if flash[:alert] %>
-          <div role="alert" class="alert alert-error alert-soft">
-            <svg xmlns="http://www.w3.org/2001/svg" class="stroke-current shrink-0 h-6 w-6" fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-            <span><%= flash[:alert] %></span>
+          <div role="alert" class="mb-md flex items-start gap-sm border border-error/30 bg-error/10 p-md text-error">
+            <span class="material-symbols-outlined mt-[2px] text-[18px]">warning</span>
+            <span class="font-body-sm"><%= flash[:alert] %></span>
           </div>
         <% end %>
 
-        <%= form_with url: passwords_path, class: "space-y-6" do |form| %>
-          <div class="form-control">
-            <label class="floating-label">
-              <%= form.email_field :email_address, required: true, autofocus: true, autocomplete: "username", placeholder: "you@example.com", value: params[:email_address], class: "input validator w-full" %>
-              <span>Email address</span>
-            </label>
-            <p class="validator-hint">Please enter your email address</p>
-          </div>
+        <%= form_with url: passwords_path, class: "space-y-md" do |form| %>
+          <fieldset class="space-y-xs">
+            <%= form.label :email_address, "Email Address", class: "block font-body-sm font-medium text-on-surface" %>
+            <%= form.email_field :email_address, required: true, autofocus: true, autocomplete: "username", placeholder: "name@company.com", value: params[:email_address], class: "w-full rounded border border-outline-variant bg-surface-container-low px-md py-sm font-body-md text-on-surface outline-none transition-colors placeholder:text-on-surface-variant/60 focus:border-primary focus:ring-1 focus:ring-primary" %>
+          </fieldset>
 
-          <%= form.submit "Send reset instructions", class: "btn btn-primary btn-block shadow-lg" %>
+          <button type="submit" class="flex w-full items-center justify-center gap-sm rounded bg-primary px-md py-sm font-body-md font-bold text-on-primary shadow-[0_0_20px_rgba(195,192,255,0.18)] transition-colors hover:bg-primary-fixed hover:text-on-primary-fixed">
+            <span>Send Recovery Link</span>
+            <span class="material-symbols-outlined text-[18px]">send</span>
+          </button>
         <% end %>
 
-        <div class="divider text-xs text-base-content/40">REMEMBERED IT?</div>
-
-        <p class="text-center text-sm text-base-content/70">
-          <%= link_to "Back to sign in", new_session_path, class: "link link-primary font-semibold" %>
+        <p class="mt-lg text-center font-body-sm text-on-surface-variant">
+          <%= link_to "Return to Login", new_session_path, class: "font-semibold text-primary transition-colors hover:text-primary-fixed" %>
         </p>
       </div>
-    </div>
-  </div>
+    </section>
+  </main>
 </div>

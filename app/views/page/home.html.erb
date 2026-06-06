@@ -1,223 +1,262 @@
 <% content_for :title, "LinkNest | Organize bookmarks and browser tabs" %>
 
-<div class="min-h-screen bg-base-100 text-base-content">
-  <header class="border-b border-base-200 bg-base-100">
-    <nav class="navbar mx-auto max-w-7xl px-4 sm:px-6 lg:px-8" aria-label="Primary navigation">
-      <div class="navbar-start">
-        <%= link_to root_path, class: "btn btn-ghost gap-2 px-2 text-xl font-bold" do %>
-          <span class="badge badge-primary badge-lg font-bold">L</span>
-          LinkNest
+<div class="min-h-screen bg-background text-on-background">
+  <header class="border-b border-outline-variant bg-surface-container-lowest">
+    <nav class="mx-auto flex h-16 max-w-7xl items-center justify-between px-md lg:px-xl" aria-label="Primary navigation">
+      <%= link_to root_path, class: "flex items-center gap-sm text-on-surface" do %>
+        <span class="flex size-9 items-center justify-center rounded bg-primary-container text-on-primary-container">
+          <span class="material-symbols-outlined text-[20px]">hub</span>
+        </span>
+        <span class="font-headline-sm text-headline-sm font-bold">LinkNest</span>
+      <% end %>
+
+      <div class="hidden items-center gap-xs md:flex">
+        <a class="px-sm py-xs font-body-sm text-on-surface-variant transition-colors hover:text-primary" href="#features">Features</a>
+        <a class="px-sm py-xs font-body-sm text-on-surface-variant transition-colors hover:text-primary" href="#workflow">Workflow</a>
+        <a class="px-sm py-xs font-body-sm text-on-surface-variant transition-colors hover:text-primary" href="#control">Data control</a>
+      </div>
+
+      <div class="flex items-center gap-sm">
+        <%= link_to "Sign in", new_session_path, class: "px-sm py-xs font-body-sm font-medium text-on-surface-variant transition-colors hover:text-primary" %>
+        <%= link_to new_registration_path, class: "flex items-center gap-xs rounded bg-primary px-md py-sm font-body-sm font-bold text-on-primary transition-colors hover:bg-primary-fixed hover:text-on-primary-fixed" do %>
+          <span>Create your account</span>
+          <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
         <% end %>
-      </div>
-
-      <div class="navbar-center hidden gap-1 md:flex">
-        <a class="btn btn-ghost btn-sm" href="#features">Features</a>
-        <a class="btn btn-ghost btn-sm" href="#workflow">Workflow</a>
-        <a class="btn btn-ghost btn-sm" href="#control">Data control</a>
-      </div>
-
-      <div class="navbar-end gap-2">
-        <%= link_to "Sign in", new_session_path, class: "btn btn-ghost btn-sm sm:btn-md" %>
-        <%= link_to "Get started", new_registration_path, class: "btn btn-primary btn-sm sm:btn-md" %>
       </div>
     </nav>
   </header>
 
   <main>
-    <section class="hero bg-base-200">
-      <div class="hero-content mx-auto w-full max-w-7xl flex-col gap-12 px-4 py-16 sm:px-6 lg:flex-row lg:px-8 lg:py-24">
-        <div class="max-w-xl space-y-7 lg:flex-1">
-          <span class="badge badge-primary badge-outline badge-lg">Bookmarks and tabs, connected</span>
-
-          <div class="space-y-5">
-            <h1 class="text-4xl font-bold leading-tight tracking-tight sm:text-5xl">
-              Turn open tabs into a workspace you can find again.
-            </h1>
-            <p class="text-lg leading-relaxed text-base-content/70">
-              LinkNest brings bookmarks, browser sessions, and structured workspaces into one library for Chrome,
-              Edge, and the web.
-            </p>
+    <section class="border-b border-outline-variant bg-surface-container-lowest">
+      <div class="mx-auto grid min-h-[calc(100vh-64px)] max-w-7xl gap-xl px-md py-xl lg:grid-cols-[0.88fr_1.12fr] lg:items-center lg:px-xl">
+        <div class="max-w-[600px]">
+          <div class="mb-md inline-flex items-center gap-xs border border-outline-variant bg-surface-container-low px-sm py-xs font-label-caps text-label-caps uppercase text-primary">
+            <span class="material-symbols-outlined text-[15px]">auto_awesome</span>
+            <span>Workspace command center</span>
           </div>
 
-          <div class="flex flex-col gap-3 sm:flex-row">
-            <%= link_to "Create your account", new_registration_path, class: "btn btn-primary btn-lg" %>
-            <a class="btn btn-outline btn-lg" href="#features">See how it works</a>
+          <h1 class="font-headline-lg text-[40px] leading-[48px] text-on-background sm:text-[56px] sm:leading-[64px]">
+            Turn open tabs into a workspace you can find again.
+          </h1>
+
+          <p class="mt-md max-w-[520px] font-body-lg text-body-lg text-on-surface-variant">
+            LinkNest brings bookmarks, browser sessions, and structured workspaces into one library for Chrome, Edge, and the web.
+          </p>
+
+          <div class="mt-lg flex flex-col gap-sm sm:flex-row">
+            <%= link_to new_registration_path, class: "flex items-center justify-center gap-sm rounded bg-primary px-md py-sm font-body-md font-bold text-on-primary transition-colors hover:bg-primary-fixed hover:text-on-primary-fixed" do %>
+              <span>Create your account</span>
+              <span class="material-symbols-outlined text-[18px]">add_link</span>
+            <% end %>
+            <a class="flex items-center justify-center gap-sm rounded border border-outline-variant bg-surface px-md py-sm font-body-md text-primary transition-colors hover:bg-surface-container-high" href="#features">
+              <span class="material-symbols-outlined text-[18px]">terminal</span>
+              <span>See how it works</span>
+            </a>
           </div>
 
-          <div class="flex flex-wrap gap-3 text-sm">
-            <span class="badge badge-ghost badge-lg">Focused workspaces</span>
-            <span class="badge badge-ghost badge-lg">Fast retrieval</span>
-            <span class="badge badge-ghost badge-lg">Portable library</span>
-          </div>
-        </div>
-
-        <div class="w-full max-w-xl lg:flex-1">
-          <div class="mockup-browser border border-base-300 bg-base-100 shadow-2xl">
-            <div class="mockup-browser-toolbar">
-              <div class="input border-base-300 bg-base-200 text-base-content/60">linknest.app/workspaces/research</div>
+          <div class="mt-xl grid max-w-[520px] grid-cols-3 gap-sm border-t border-outline-variant pt-md">
+            <div class="font-code-ui text-code-ui text-on-surface-variant">
+              <span class="block text-primary">28</span>
+              <span>folders</span>
             </div>
-            <div class="space-y-4 border-t border-base-300 bg-base-100 p-5 sm:p-7">
-              <div class="flex items-center justify-between">
-                <div>
-                  <p class="text-xs font-semibold uppercase tracking-wider text-base-content/50">Current workspace</p>
-                  <p class="text-lg font-semibold">Browser extension research</p>
-                </div>
-                <span class="badge badge-success badge-soft">Active</span>
-              </div>
-
-              <div class="grid gap-3 sm:grid-cols-3">
-                <div class="card card-border bg-base-200">
-                  <div class="card-body gap-1 p-4">
-                    <p class="text-xs text-base-content/60">Inbox</p>
-                    <p class="text-2xl font-bold">12</p>
-                  </div>
-                </div>
-                <div class="card card-border bg-base-200">
-                  <div class="card-body gap-1 p-4">
-                    <p class="text-xs text-base-content/60">Folders</p>
-                    <p class="text-2xl font-bold">28</p>
-                  </div>
-                </div>
-                <div class="card card-border bg-base-200">
-                  <div class="card-body gap-1 p-4">
-                    <p class="text-xs text-base-content/60">Saved tabs</p>
-                    <p class="text-2xl font-bold">64</p>
-                  </div>
-                </div>
-              </div>
-
-              <div class="card card-border">
-                <div class="card-body gap-3 p-4">
-                  <div class="flex items-center justify-between">
-                    <p class="font-semibold">Recently collected</p>
-                    <span class="badge badge-primary badge-soft">Inbox</span>
-                  </div>
-                  <div class="space-y-2 text-sm text-base-content/70">
-                    <p class="rounded-lg bg-base-200 px-3 py-2">Rails 8 frontend architecture guide</p>
-                    <p class="rounded-lg bg-base-200 px-3 py-2">Chrome bookmarks API reference</p>
-                    <p class="rounded-lg bg-base-200 px-3 py-2">Extension sync research notes</p>
-                  </div>
-                </div>
-              </div>
+            <div class="font-code-ui text-code-ui text-on-surface-variant">
+              <span class="block text-secondary">64</span>
+              <span>saved tabs</span>
+            </div>
+            <div class="font-code-ui text-code-ui text-on-surface-variant">
+              <span class="block text-tertiary">12</span>
+              <span>inbox items</span>
             </div>
           </div>
         </div>
-      </div>
-    </section>
 
-    <section id="features" class="mx-auto max-w-7xl space-y-10 px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
-      <div class="mx-auto max-w-2xl space-y-3 text-center">
-        <span class="badge badge-primary badge-outline">A calmer browser workflow</span>
-        <h2 class="text-3xl font-bold sm:text-4xl">Collect now. Organize with context.</h2>
-        <p class="text-base-content/70">
-          Built around the workflows that turn scattered browser activity into reusable knowledge.
-        </p>
-      </div>
-
-      <div class="grid gap-5 md:grid-cols-3">
-        <article class="card card-border bg-base-100 shadow-sm">
-          <div class="card-body gap-4">
-            <span class="badge badge-primary badge-soft">Capture</span>
-            <h3 class="card-title">Save pages and windows</h3>
-            <p class="text-base-content/70">
-              Collect a useful page or preserve the tabs from a research session without losing your train of
-              thought.
-            </p>
-          </div>
-        </article>
-
-        <article class="card card-border bg-base-100 shadow-sm">
-          <div class="card-body gap-4">
-            <span class="badge badge-secondary badge-soft">Organize</span>
-            <h3 class="card-title">Workspaces with a tree</h3>
-            <p class="text-base-content/70">
-              Separate projects into focused workspaces, nested folders, tags, and an Inbox for items to sort
-              later.
-            </p>
-          </div>
-        </article>
-
-        <article class="card card-border bg-base-100 shadow-sm">
-          <div class="card-body gap-4">
-            <span class="badge badge-accent badge-soft">Retrieve</span>
-            <h3 class="card-title">Search where you work</h3>
-            <p class="text-base-content/70">
-              Find saved references by title, URL, tag, or folder path from the web interface and browser tools.
-            </p>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section id="workflow" class="bg-base-200">
-      <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <div class="grid items-start gap-10 lg:grid-cols-2">
-          <div class="space-y-4">
-            <span class="badge badge-primary badge-outline">Designed for active research</span>
-            <h2 class="text-3xl font-bold">One workspace per browser context.</h2>
-            <p class="max-w-lg text-base-content/70">
-              Keep work, study, and personal reading separate. A browser connection focuses on one active workspace,
-              while the web app keeps your full collection manageable.
-            </p>
+        <div class="min-w-0 border border-outline-variant bg-surface-container shadow-[0_24px_80px_rgba(0,0,0,0.28)]" aria-label="LinkNest workspace preview">
+          <div class="flex h-12 items-center justify-between border-b border-outline-variant bg-surface-container-high px-md">
+            <div class="flex items-center gap-xs text-on-surface-variant">
+              <span class="material-symbols-outlined text-[16px]">search</span>
+              <span class="font-code-ui text-code-ui">Search commands (⌘K)</span>
+            </div>
+            <div class="flex items-center gap-sm">
+              <span class="material-symbols-outlined text-[18px] text-on-surface-variant">notifications</span>
+              <span class="flex size-7 items-center justify-center rounded bg-primary-container text-[10px] font-bold text-on-primary-container">LN</span>
+            </div>
           </div>
 
-          <div class="space-y-4">
-            <div class="card card-border bg-base-100">
-              <div class="card-body flex-row items-start gap-4 p-5">
-                <span class="badge badge-primary badge-lg">1</span>
-                <div>
-                  <h3 class="font-semibold">Pick a workspace</h3>
-                  <p class="text-sm text-base-content/70">Focus each browser on the collection relevant right now.</p>
+          <div class="grid min-h-[520px] grid-cols-[200px_1fr]">
+            <aside class="hidden border-r border-outline-variant bg-surface-container-low p-md sm:block">
+              <div class="mb-lg">
+                <p class="font-label-caps text-label-caps uppercase text-on-surface-variant">Navigation</p>
+                <div class="mt-sm space-y-xs">
+                  <div class="flex items-center gap-sm bg-secondary-container px-sm py-sm text-on-secondary-container">
+                    <span class="material-symbols-outlined text-[18px]">dashboard</span>
+                    <span class="font-body-sm font-bold">Dashboard</span>
+                  </div>
+                  <div class="flex items-center gap-sm px-sm py-sm text-on-surface-variant">
+                    <span class="material-symbols-outlined text-[18px]">workspaces</span>
+                    <span class="font-body-sm">Workspace</span>
+                  </div>
+                  <div class="flex items-center gap-sm px-sm py-sm text-on-surface-variant">
+                    <span class="material-symbols-outlined text-[18px]">archive</span>
+                    <span class="font-body-sm">Archive</span>
+                  </div>
                 </div>
               </div>
-            </div>
-            <div class="card card-border bg-base-100">
-              <div class="card-body flex-row items-start gap-4 p-5">
-                <span class="badge badge-primary badge-lg">2</span>
-                <div>
-                  <h3 class="font-semibold">Collect without interruption</h3>
-                  <p class="text-sm text-base-content/70">Send links and open-tab snapshots into that workspace.</p>
+
+              <p class="mb-sm font-label-caps text-label-caps uppercase text-on-surface-variant">Folders</p>
+              <div class="space-y-xs font-body-sm text-on-surface-variant">
+                <div class="flex items-center gap-xs text-primary">
+                  <span class="material-symbols-outlined text-[16px]">folder_open</span>
+                  <span>Browser Plugin</span>
+                </div>
+                <div class="ml-md flex items-center gap-xs">
+                  <span class="material-symbols-outlined text-[14px]">article</span>
+                  <span>API Docs</span>
+                </div>
+                <div class="ml-md flex items-center gap-xs">
+                  <span class="material-symbols-outlined text-[14px]">api</span>
+                  <span>Manifests</span>
                 </div>
               </div>
-            </div>
-            <div class="card card-border bg-base-100">
-              <div class="card-body flex-row items-start gap-4 p-5">
-                <span class="badge badge-primary badge-lg">3</span>
+            </aside>
+
+            <section class="min-w-0 bg-background p-md">
+              <div class="mb-md flex flex-col gap-sm sm:flex-row sm:items-center sm:justify-between">
                 <div>
-                  <h3 class="font-semibold">Organize and retrieve</h3>
-                  <p class="text-sm text-base-content/70">Sort the Inbox and return through structured search.</p>
+                  <p class="font-label-caps text-label-caps uppercase text-secondary">Current Workspace</p>
+                  <h2 class="font-headline-md text-headline-md text-on-background">Browser extension research</h2>
+                </div>
+                <span class="inline-flex items-center gap-xs self-start rounded border border-primary/30 bg-primary/10 px-sm py-xs font-body-sm text-primary">
+                  <span class="size-2 rounded-full bg-primary"></span>
+                  Active
+                </span>
+              </div>
+
+              <div class="grid gap-sm md:grid-cols-3">
+                <div class="border border-outline-variant bg-surface-container-low p-md">
+                  <p class="font-label-caps text-label-caps uppercase text-on-surface-variant">Inbox</p>
+                  <p class="mt-sm font-headline-md text-headline-md text-on-surface">12</p>
+                </div>
+                <div class="border border-outline-variant bg-surface-container-low p-md">
+                  <p class="font-label-caps text-label-caps uppercase text-on-surface-variant">Folders</p>
+                  <p class="mt-sm font-headline-md text-headline-md text-on-surface">28</p>
+                </div>
+                <div class="border border-outline-variant bg-surface-container-low p-md">
+                  <p class="font-label-caps text-label-caps uppercase text-on-surface-variant">Saved tabs</p>
+                  <p class="mt-sm font-headline-md text-headline-md text-on-surface">64</p>
                 </div>
               </div>
-            </div>
+
+              <div class="mt-md overflow-hidden border border-outline-variant bg-surface-container-low">
+                <div class="border-b border-outline-variant bg-surface-container px-md py-sm">
+                  <p class="font-label-caps text-label-caps uppercase text-on-surface-variant">Recently collected</p>
+                </div>
+                <div class="divide-y divide-outline-variant/50">
+                  <div class="flex items-center gap-sm px-md py-sm">
+                    <span class="material-symbols-outlined text-[18px] text-on-surface-variant">description</span>
+                    <div class="min-w-0">
+                      <p class="truncate font-body-sm font-semibold text-on-surface">Rails 8 frontend architecture guide</p>
+                      <p class="truncate font-code-ui text-code-ui text-on-surface-variant">guides.rubyonrails.org/working_with_javascript</p>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-sm px-md py-sm">
+                    <span class="material-symbols-outlined text-[18px] text-on-surface-variant">link</span>
+                    <div class="min-w-0">
+                      <p class="truncate font-body-sm font-semibold text-on-surface">Chrome bookmarks API reference</p>
+                      <p class="truncate font-code-ui text-code-ui text-on-surface-variant">developer.chrome.com/docs/extensions/reference/api/bookmarks</p>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-sm px-md py-sm">
+                    <span class="material-symbols-outlined text-[18px] text-secondary">star</span>
+                    <div class="min-w-0">
+                      <p class="truncate font-body-sm font-semibold text-on-surface">Extension sync research notes</p>
+                      <p class="truncate font-code-ui text-code-ui text-on-surface-variant">internal.workspace/sync-patterns</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="control" class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
-      <div class="card bg-neutral text-neutral-content shadow-xl">
-        <div class="card-body gap-8 p-8 sm:p-12 lg:flex-row lg:items-center lg:justify-between">
-          <div class="max-w-2xl space-y-3">
-            <span class="badge badge-outline text-neutral-content">Your browsing library</span>
-            <h2 class="text-3xl font-bold">Keep collected knowledge under your control.</h2>
-            <p class="text-neutral-content/70">
-              LinkNest is designed for private workspaces, portable exports, and access from the devices where you
-              actually browse.
-            </p>
-          </div>
-          <%= link_to "Create your account", new_registration_path, class: "btn btn-primary btn-lg shrink-0" %>
+    <section id="features" class="border-b border-outline-variant bg-surface-container-low">
+      <div class="mx-auto max-w-7xl px-md py-xl lg:px-xl">
+        <div class="mb-lg max-w-2xl">
+          <p class="mb-sm font-label-caps text-label-caps uppercase text-primary">Capture, organize, retrieve</p>
+          <h2 class="font-headline-lg text-headline-lg text-on-surface">Collect now. Organize with context.</h2>
+          <p class="mt-sm font-body-md text-on-surface-variant">Built around the workflows that turn scattered browser activity into reusable knowledge.</p>
         </div>
+
+        <div class="grid gap-md md:grid-cols-3">
+          <article class="border border-outline-variant bg-surface p-md">
+            <span class="material-symbols-outlined text-primary">download</span>
+            <h3 class="mt-md font-headline-sm text-headline-sm text-on-surface">Save pages and windows</h3>
+            <p class="mt-xs font-body-sm text-on-surface-variant">Collect a useful page or preserve tabs from a research session without losing your train of thought.</p>
+          </article>
+
+          <article class="border border-outline-variant bg-surface p-md">
+            <span class="material-symbols-outlined text-secondary">account_tree</span>
+            <h3 class="mt-md font-headline-sm text-headline-sm text-on-surface">Workspaces with a tree</h3>
+            <p class="mt-xs font-body-sm text-on-surface-variant">Separate projects into focused workspaces, nested folders, tags, and an Inbox for items to sort later.</p>
+          </article>
+
+          <article class="border border-outline-variant bg-surface p-md">
+            <span class="material-symbols-outlined text-tertiary">manage_search</span>
+            <h3 class="mt-md font-headline-sm text-headline-sm text-on-surface">Search where you work</h3>
+            <p class="mt-xs font-body-sm text-on-surface-variant">Find saved references by title, URL, tag, or folder path from the web interface and browser tools.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="workflow" class="border-b border-outline-variant bg-background">
+      <div class="mx-auto grid max-w-7xl gap-xl px-md py-xl lg:grid-cols-[0.8fr_1.2fr] lg:px-xl">
+        <div>
+          <p class="mb-sm font-label-caps text-label-caps uppercase text-secondary">Designed for active research</p>
+          <h2 class="font-headline-lg text-headline-lg text-on-background">One workspace per browser context.</h2>
+          <p class="mt-sm font-body-md text-on-surface-variant">Keep work, study, and personal reading separate while the web app keeps your full collection manageable.</p>
+        </div>
+
+        <div class="grid gap-sm">
+          <% [["1", "Pick a workspace", "Focus each browser on the collection relevant right now."], ["2", "Collect without interruption", "Send links and open-tab snapshots into that workspace."], ["3", "Organize and retrieve", "Sort the Inbox and return through structured search."]].each do |number, title, copy| %>
+            <div class="grid grid-cols-[48px_1fr] gap-md border border-outline-variant bg-surface-container-low p-md">
+              <span class="flex size-10 items-center justify-center rounded bg-primary-container font-code-ui text-code-ui font-bold text-on-primary-container"><%= number %></span>
+              <div>
+                <h3 class="font-headline-sm text-headline-sm text-on-surface"><%= title %></h3>
+                <p class="mt-xs font-body-sm text-on-surface-variant"><%= copy %></p>
+              </div>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    </section>
+
+    <section id="control" class="bg-surface-container-lowest">
+      <div class="mx-auto flex max-w-7xl flex-col gap-lg px-md py-xl lg:flex-row lg:items-center lg:justify-between lg:px-xl">
+        <div class="max-w-2xl">
+          <p class="mb-sm font-label-caps text-label-caps uppercase text-tertiary">Your browsing library</p>
+          <h2 class="font-headline-lg text-headline-lg text-on-background">Keep collected knowledge under your control.</h2>
+          <p class="mt-sm font-body-md text-on-surface-variant">LinkNest is designed for private workspaces, portable exports, and access from the devices where you actually browse.</p>
+        </div>
+
+        <%= link_to new_registration_path, class: "flex shrink-0 items-center justify-center gap-sm rounded bg-primary px-md py-sm font-body-md font-bold text-on-primary transition-colors hover:bg-primary-fixed hover:text-on-primary-fixed" do %>
+          <span>Create your account</span>
+          <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+        <% end %>
       </div>
     </section>
   </main>
 
-  <footer class="footer footer-horizontal border-t border-base-200 bg-base-200 px-4 py-10 sm:px-6 lg:px-8">
-    <aside class="mx-auto flex w-full max-w-7xl flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-      <div class="flex items-center gap-2 font-semibold">
-        <span class="badge badge-primary font-bold">L</span>
+  <footer class="border-t border-outline-variant bg-surface-container-lowest px-md py-lg lg:px-xl">
+    <div class="mx-auto flex max-w-7xl flex-col gap-sm font-body-sm text-on-surface-variant sm:flex-row sm:items-center sm:justify-between">
+      <div class="flex items-center gap-sm font-semibold text-on-surface">
+        <span class="flex size-7 items-center justify-center rounded bg-primary-container text-on-primary-container">
+          <span class="material-symbols-outlined text-[16px]">hub</span>
+        </span>
         LinkNest
       </div>
-      <p class="text-sm text-base-content/60">Collect bookmarks and tabs into focused workspaces.</p>
-    </aside>
+      <p>Collect bookmarks and tabs into focused workspaces.</p>
+    </div>
   </footer>
 </div>

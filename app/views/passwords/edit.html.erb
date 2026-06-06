@@ -1,34 +1,89 @@
-<% content_for :title, "Update password | Bookmark App" %>
+<% content_for :title, "Update Password | LinkNest" %>
 
-<div class="hero min-h-screen bg-base-200">
-  <div class="hero-content w-full">
-    <div class="card card-border bg-base-100 w-full max-w-md shadow-xl">
-      <div class="card-body gap-6">
-        <div class="space-y-2">
-          <h1 class="card-title text-2xl">Update your password</h1>
-          <p class="text-base-content/70">Enter your new password below.</p>
+<div class="min-h-screen bg-background text-on-background">
+  <main class="flex min-h-screen flex-col lg:flex-row">
+    <section class="hidden w-1/2 flex-col justify-between overflow-hidden border-r border-outline-variant bg-surface-container p-xl lg:flex">
+      <div>
+        <%= link_to root_path, class: "inline-flex items-center gap-sm text-on-surface" do %>
+          <span class="flex size-9 items-center justify-center rounded bg-primary-container text-on-primary-container">
+            <span class="material-symbols-outlined text-[20px]">dataset</span>
+          </span>
+          <span class="font-headline-sm text-headline-sm font-bold">LinkNest</span>
+        <% end %>
+      </div>
+
+      <div class="max-w-[520px] space-y-xl">
+        <div>
+          <p class="mb-sm font-label-caps text-label-caps uppercase text-primary">Credential rotation</p>
+          <h1 class="mb-md font-headline-lg text-headline-lg text-on-background">Secure Access &amp; Recovery</h1>
+          <p class="font-body-lg text-body-lg text-on-surface-variant">
+            Choose a new password and return to your LinkNest workspace with renewed credentials.
+          </p>
+        </div>
+
+        <div class="space-y-md">
+          <div class="flex gap-md border border-outline-variant/40 bg-surface-container-low p-md">
+            <span class="material-symbols-outlined text-primary">key</span>
+            <div>
+              <h3 class="font-headline-sm text-headline-sm text-on-surface">New Access Key</h3>
+              <p class="mt-xs font-body-sm text-on-surface-variant">Use a unique password for this workspace account.</p>
+            </div>
+          </div>
+
+          <div class="flex gap-md border border-outline-variant/40 bg-surface-container-low p-md">
+            <span class="material-symbols-outlined text-secondary">sync_lock</span>
+            <div>
+              <h3 class="font-headline-sm text-headline-sm text-on-surface">Session Protection</h3>
+              <p class="mt-xs font-body-sm text-on-surface-variant">Credential changes protect browser sessions and shared workspace access.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-sm border-t border-outline-variant pt-md text-body-sm text-on-surface-variant">
+        <span class="material-symbols-outlined text-[18px] text-secondary">verified_user</span>
+        <span>Your reset token is checked before this form is shown.</span>
+      </div>
+    </section>
+
+    <section class="flex min-h-screen flex-1 items-center justify-center px-md py-xl lg:w-1/2">
+      <div class="w-full max-w-[440px]">
+        <div class="mb-xl flex items-center gap-sm lg:hidden">
+          <span class="flex size-9 items-center justify-center rounded bg-primary-container text-on-primary-container">
+            <span class="material-symbols-outlined text-[20px]">dataset</span>
+          </span>
+          <span class="font-headline-sm text-headline-sm font-bold">LinkNest</span>
+        </div>
+
+        <div class="mb-lg">
+          <h1 class="font-headline-lg text-headline-lg text-on-surface">Update Password</h1>
+          <p class="mt-xs font-body-md text-on-surface-variant">Set the password for your recovered account.</p>
         </div>
 
         <% if flash[:alert] %>
-          <div role="alert" class="alert alert-error alert-soft">
-            <span><%= flash[:alert] %></span>
+          <div role="alert" class="mb-md flex items-start gap-sm border border-error/30 bg-error/10 p-md text-error">
+            <span class="material-symbols-outlined mt-[2px] text-[18px]">warning</span>
+            <span class="font-body-sm"><%= flash[:alert] %></span>
           </div>
         <% end %>
 
-        <%= form_with url: password_path(params[:token]), method: :put, class: "space-y-4" do |form| %>
-          <fieldset class="fieldset">
-            <%= form.label :password, "New password", class: "fieldset-legend" %>
-            <%= form.password_field :password, required: true, autocomplete: "new-password", placeholder: "Enter new password", maxlength: 72, class: "input w-full" %>
+        <%= form_with url: password_path(params[:token]), method: :put, class: "space-y-md" do |form| %>
+          <fieldset class="space-y-xs">
+            <%= form.label :password, "New Password", class: "block font-body-sm font-medium text-on-surface" %>
+            <%= form.password_field :password, required: true, autocomplete: "new-password", placeholder: "Enter new password", maxlength: 72, class: "w-full rounded border border-outline-variant bg-surface-container-low px-md py-sm font-body-md text-on-surface outline-none transition-colors placeholder:text-on-surface-variant/60 focus:border-primary focus:ring-1 focus:ring-primary" %>
           </fieldset>
 
-          <fieldset class="fieldset">
-            <%= form.label :password_confirmation, "Confirm new password", class: "fieldset-legend" %>
-            <%= form.password_field :password_confirmation, required: true, autocomplete: "new-password", placeholder: "Repeat new password", maxlength: 72, class: "input w-full" %>
+          <fieldset class="space-y-xs">
+            <%= form.label :password_confirmation, "Confirm New Password", class: "block font-body-sm font-medium text-on-surface" %>
+            <%= form.password_field :password_confirmation, required: true, autocomplete: "new-password", placeholder: "Repeat new password", maxlength: 72, class: "w-full rounded border border-outline-variant bg-surface-container-low px-md py-sm font-body-md text-on-surface outline-none transition-colors placeholder:text-on-surface-variant/60 focus:border-primary focus:ring-1 focus:ring-primary" %>
           </fieldset>
 
-          <%= form.submit "Update password", class: "btn btn-primary btn-block" %>
+          <button type="submit" class="flex w-full items-center justify-center gap-sm rounded bg-primary px-md py-sm font-body-md font-bold text-on-primary shadow-[0_0_20px_rgba(195,192,255,0.18)] transition-colors hover:bg-primary-fixed hover:text-on-primary-fixed">
+            <span>Update Password</span>
+            <span class="material-symbols-outlined text-[18px]">check</span>
+          </button>
         <% end %>
       </div>
-    </div>
-  </div>
+    </section>
+  </main>
 </div>

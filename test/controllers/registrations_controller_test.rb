@@ -35,7 +35,7 @@ class RegistrationsControllerTest < ActionDispatch::IntegrationTest
     end
 
     assert_response :unprocessable_entity
-    assert_select ".alert", /Email address has already been taken/
-    assert_select ".alert", /Password confirmation doesn't match/
+    assert_select "[role=?]", "alert", /Email address has already been taken/
+    assert_select "[role=?]", "alert", /Password confirmation doesn't match/
   end
 end

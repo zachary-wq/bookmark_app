@@ -1,74 +1,117 @@
-<% content_for :title, "Sign in | Bookmark App" %>
+<% content_for :title, "Sign In | LinkNest" %>
 
-<div class="hero min-h-screen bg-base-200">
-  <div class="hero-content flex-col lg:flex-row-reverse gap-12 lg:gap-24">
-    <div class="text-center lg:text-left max-w-lg">
-      <h1 class="text-5xl font-bold text-primary mb-6">Welcome Back!</h1>
-      <p class="text-xl text-base-content/70 leading-relaxed">
-        Bookmark App is the easiest way to save and organize your favorite links. Sign in to access your dashboard and keep your knowledge organized.
-      </p>
-      <div class="mt-8 hidden lg:block">
-        <div class="stats bg-base-100 shadow-sm border border-base-300">
-          <div class="stat">
-            <div class="stat-title">Total Bookmarks</div>
-            <div class="stat-value text-primary">1.2M+</div>
-            <div class="stat-desc">Saved by users worldwide</div>
+<div class="min-h-screen bg-background text-on-background">
+  <main class="flex min-h-screen flex-col lg:flex-row">
+    <section class="hidden w-1/2 flex-col justify-between overflow-hidden border-r border-outline-variant bg-surface-container p-xl lg:flex">
+      <div>
+        <%= link_to root_path, class: "inline-flex items-center gap-sm text-on-surface" do %>
+          <span class="flex size-9 items-center justify-center rounded bg-primary-container text-on-primary-container">
+            <span class="material-symbols-outlined text-[20px]">hub</span>
+          </span>
+          <span class="font-headline-sm text-headline-sm font-bold">LinkNest</span>
+        <% end %>
+      </div>
+
+      <div class="max-w-[520px] space-y-xl">
+        <div>
+          <p class="mb-sm font-label-caps text-label-caps uppercase text-primary">Workspace OS</p>
+          <h1 class="mb-md font-headline-lg text-headline-lg text-inverse-surface">Intelligent Workspace Management</h1>
+          <p class="font-body-lg text-body-lg text-on-surface-variant">
+            Centralize links, browser sessions, and project context in a focused LinkNest workspace.
+          </p>
+        </div>
+
+        <div class="space-y-md">
+          <div class="flex gap-md border border-outline-variant/40 bg-surface-container-low p-md">
+            <span class="material-symbols-outlined text-primary">auto_awesome</span>
+            <div>
+              <h3 class="font-headline-sm text-headline-sm text-inverse-surface">Organize with AI</h3>
+              <p class="mt-xs font-body-sm text-on-surface-variant">Cluster resources, detect topics, and keep research trees navigable.</p>
+            </div>
+          </div>
+
+          <div class="flex gap-md border border-outline-variant/40 bg-surface-container-low p-md">
+            <span class="material-symbols-outlined text-secondary">sync</span>
+            <div>
+              <h3 class="font-headline-sm text-headline-sm text-inverse-surface">Cross-browser Sync</h3>
+              <p class="mt-xs font-body-sm text-on-surface-variant">Capture active tabs from every browser context without losing momentum.</p>
+            </div>
+          </div>
+
+          <div class="flex gap-md border border-outline-variant/40 bg-surface-container-low p-md">
+            <span class="material-symbols-outlined text-tertiary">verified_user</span>
+            <div>
+              <h3 class="font-headline-sm text-headline-sm text-inverse-surface">Secure Collaboration</h3>
+              <p class="mt-xs font-body-sm text-on-surface-variant">Share curated workspaces while keeping personal research private.</p>
+            </div>
           </div>
         </div>
       </div>
-    </div>
 
-    <div class="card card-border bg-base-100 w-full max-w-md shadow-2xl">
-      <div class="card-body gap-6">
-        <div class="flex justify-between items-center">
-          <h2 class="card-title text-2xl font-bold">Sign in</h2>
-          <div class="badge badge-primary badge-soft px-3 py-1">Secure Login</div>
+      <div class="flex items-center gap-sm border-t border-outline-variant pt-md text-body-sm text-on-surface-variant">
+        <span class="material-symbols-outlined text-[18px] text-primary">lock</span>
+        <span>Enterprise-grade access for focused teams.</span>
+      </div>
+    </section>
+
+    <section class="flex min-h-screen flex-1 items-center justify-center px-md py-xl lg:w-1/2">
+      <div class="w-full max-w-[440px]">
+        <div class="mb-xl flex items-center gap-sm lg:hidden">
+          <span class="flex size-9 items-center justify-center rounded bg-primary-container text-on-primary-container">
+            <span class="material-symbols-outlined text-[20px]">hub</span>
+          </span>
+          <span class="font-headline-sm text-headline-sm font-bold">LinkNest</span>
+        </div>
+
+        <div class="mb-lg">
+          <h2 class="font-headline-lg text-headline-lg text-inverse-surface">Sign In</h2>
+          <p class="mt-xs font-body-md text-on-surface-variant">Access your workspace command center.</p>
         </div>
 
         <% if flash[:alert] %>
-          <div role="alert" class="alert alert-error alert-soft">
-            <svg xmlns="http://www.w3.org/2001/svg" class="stroke-current shrink-0 h-6 w-6" fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-            <span><%= flash[:alert] %></span>
+          <div role="alert" class="mb-md flex items-start gap-sm border border-error/30 bg-error/10 p-md text-error">
+            <span class="material-symbols-outlined mt-[2px] text-[18px]">warning</span>
+            <span class="font-body-sm"><%= flash[:alert] %></span>
           </div>
         <% end %>
 
         <% if flash[:notice] %>
-          <div role="alert" class="alert alert-success alert-soft">
-            <svg xmlns="http://www.w3.org/2001/svg" class="stroke-current shrink-0 h-6 w-6" fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-            <span><%= flash[:notice] %></span>
+          <div role="status" class="mb-md flex items-start gap-sm border border-secondary/30 bg-secondary/10 p-md text-secondary">
+            <span class="material-symbols-outlined mt-[2px] text-[18px]">check_circle</span>
+            <span class="font-body-sm"><%= flash[:notice] %></span>
           </div>
         <% end %>
 
-        <%= form_with url: session_path, class: "space-y-6" do |form| %>
-          <div class="form-control">
-            <label class="floating-label">
-              <%= form.email_field :email_address, required: true, autofocus: true, autocomplete: "username", placeholder: "you@example.com", value: params[:email_address], class: "input validator w-full" %>
-              <span>Email address</span>
-            </label>
-            <p class="validator-hint">Please enter a valid email address</p>
-          </div>
+        <%= form_with url: session_path, class: "space-y-md" do |form| %>
+          <fieldset class="space-y-xs">
+            <%= form.label :email_address, "Email Address", class: "block font-body-sm font-medium text-on-surface" %>
+            <%= form.email_field :email_address, required: true, autofocus: true, autocomplete: "username", placeholder: "name@company.com", value: params[:email_address], class: "w-full rounded border border-outline-variant bg-surface-container-low px-md py-sm font-body-md text-on-surface outline-none transition-colors placeholder:text-on-surface-variant/60 focus:border-primary focus:ring-1 focus:ring-primary" %>
+          </fieldset>
 
-          <div class="form-control">
-            <label class="floating-label">
-              <%= form.password_field :password, required: true, autocomplete: "current-password", placeholder: "Enter your password", maxlength: 72, class: "input validator w-full" %>
-              <span>Password</span>
-            </label>
-            <p class="validator-hint">Password is required</p>
-            <div class="label justify-end py-1">
-              <%= link_to "Forgot password?", new_password_path, class: "link link-hover text-xs opacity-70" %>
+          <fieldset class="space-y-xs">
+            <div class="flex items-center justify-between">
+              <%= form.label :password, "Password", class: "block font-body-sm font-medium text-on-surface" %>
+              <%= link_to "Forgot Password?", new_password_path, class: "font-body-sm text-primary transition-colors hover:text-primary-fixed" %>
             </div>
-          </div>
+            <%= form.password_field :password, required: true, autocomplete: "current-password", placeholder: "Enter your password", maxlength: 72, class: "w-full rounded border border-outline-variant bg-surface-container-low px-md py-sm font-body-md text-on-surface outline-none transition-colors placeholder:text-on-surface-variant/60 focus:border-primary focus:ring-1 focus:ring-primary" %>
+          </fieldset>
 
-          <%= form.submit "Sign in", class: "btn btn-primary btn-block shadow-lg" %>
+          <button type="submit" class="flex w-full items-center justify-center gap-sm rounded bg-primary px-md py-sm font-body-md font-bold text-on-primary shadow-[0_0_20px_rgba(195,192,255,0.18)] transition-colors hover:bg-primary-fixed hover:text-on-primary-fixed">
+            <span>Sign In</span>
+            <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+          </button>
         <% end %>
 
-        <div class="divider text-xs text-base-content/40">OR</div>
+        <div class="my-lg flex items-center gap-md">
+          <span class="h-px flex-1 bg-outline-variant"></span>
+          <span class="font-label-caps text-label-caps uppercase text-on-surface-variant">New workspace?</span>
+          <span class="h-px flex-1 bg-outline-variant"></span>
+        </div>
 
-        <p class="text-center text-sm text-base-content/70">
-          New to Bookmark App?
-          <%= link_to "Create an account", new_registration_path, class: "link link-primary font-semibold" %>
+        <p class="text-center font-body-sm text-on-surface-variant">
+          <%= link_to "Create an account", new_registration_path, class: "font-semibold text-primary transition-colors hover:text-primary-fixed" %>
         </p>
       </div>
-    </div>
-  </div>
+    </section>
+  </main>
 </div>

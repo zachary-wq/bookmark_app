@@ -1,107 +1,116 @@
 <% display_name = Current.user.email_address.split("@").first.tr("._-", " ").titleize %>
-<% active_link_classes = "flex items-center gap-3 rounded-xl border-r-2 border-primary bg-base-100 px-4 py-4 font-semibold text-primary shadow-sm" %>
-<% inactive_link_classes = "flex items-center gap-3 rounded-xl px-4 py-4 text-base-content/65 transition hover:bg-base-200 hover:text-base-content" %>
+<% sidebar_workspaces = Current.user.workspaces.order(Arel.sql("pinned DESC NULLS LAST"), updated_at: :desc).limit(4) %>
+<% workspace_count = Current.user.workspaces.count %>
+<% main_padding_class = local_assigns.fetch(:content_padding, true) ? "p-lg" : "" %>
+<% nav_item_classes = "flex items-center gap-sm text-on-surface-variant hover:bg-surface-container-highest px-md py-sm transition-colors cursor-pointer active:scale-[0.98]" %>
+<% active_dashboard_classes = active_page == :dashboard ? "flex items-center gap-sm bg-secondary-container text-on-secondary-container border-l-2 border-primary px-md py-sm cursor-pointer transition-all duration-200 active:scale-[0.98]" : nav_item_classes %>
+<% active_workspace_classes = active_page == :workspaces ? "flex items-center gap-sm bg-secondary-container text-on-secondary-container border-l-2 border-primary px-md py-sm cursor-pointer transition-all duration-200 active:scale-[0.98]" : nav_item_classes %>
 
-<div data-theme="light" class="min-h-screen bg-base-200/40 text-base-content">
-  <div class="flex min-h-screen">
-    <aside class="hidden w-72 shrink-0 flex-col border-r border-base-200 bg-base-100/70 px-5 py-8 lg:flex">
-      <%= link_to dashboard_path, class: "mb-14 flex items-center gap-3 px-3" do %>
-        <span class="flex size-11 items-center justify-center rounded-xl bg-primary text-xl font-bold text-primary-content">L</span>
-        <span>
-          <span class="block text-xl font-bold tracking-tight">LinkNest</span>
-          <span class="block text-xs text-base-content/50">Bookmark workspace</span>
-        </span>
-      <% end %>
-
-      <nav class="space-y-2" aria-label="Workspace navigation">
-        <%= link_to dashboard_path, class: active_page == :dashboard ? active_link_classes : inactive_link_classes do %>
-          <svg class="size-5" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M3 3h8v8H3V3Zm10 0h8v8h-8V3ZM3 13h8v8H3v-8Zm10 0h8v8h-8v-8Z"/>
-          </svg>
-          Dashboard
-        <% end %>
-        <%= link_to workspaces_path, class: active_page == :workspaces ? active_link_classes : inactive_link_classes do %>
-          <svg class="size-5" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-            <path d="M4 7.5h6l2 2h8v9.5H4V7.5Z"/>
-          </svg>
-          Workspaces
-        <% end %>
-        <span class="flex items-center gap-3 rounded-xl px-4 py-4 text-base-content/45">
-          <svg class="size-5" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-            <path d="M5 4.5h14v15l-7-4-7 4v-15Z"/>
-          </svg>
-          Inbox
-          <span class="badge badge-ghost badge-sm ml-auto">Soon</span>
-        </span>
-        <span class="flex items-center gap-3 rounded-xl px-4 py-4 text-base-content/45">
-          <svg class="size-5" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-            <path d="M4 6h16v12H4V6Z"/><path d="M8 21h8M12 18v3"/>
-          </svg>
-          Browser sessions
-        </span>
-        <span class="flex items-center gap-3 rounded-xl px-4 py-4 text-base-content/45">
-          <svg class="size-5" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-            <path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="9"/>
-          </svg>
-          Extension setup
-        </span>
-      </nav>
-
-      <div class="mt-auto space-y-6">
-        <%= link_to "Create workspace", new_workspace_path, class: "btn btn-primary btn-block" %>
-        <div class="border-t border-base-200 pt-5">
-          <div class="flex items-center gap-3 px-2">
-            <div class="avatar avatar-placeholder">
-              <div class="w-11 rounded-full bg-primary/10 text-primary">
-                <span class="font-semibold"><%= display_name.first %></span>
-              </div>
-            </div>
-            <div class="min-w-0 flex-1">
-              <p class="truncate font-medium"><%= display_name %></p>
-              <p class="truncate text-xs text-base-content/55"><%= Current.user.email_address %></p>
-            </div>
-          </div>
-          <%= button_to "Sign out", session_path, method: :delete, class: "btn btn-ghost btn-sm mt-4 w-full justify-start" %>
+<div data-theme="linknest" class="min-h-screen bg-background text-on-surface font-body-md antialiased">
+  <aside class="fixed left-0 top-0 z-50 hidden h-full w-[260px] flex-col border-r border-outline-variant bg-surface-container md:flex">
+    <div class="px-md py-lg">
+      <div class="flex items-center gap-md">
+        <div class="flex size-8 shrink-0 items-center justify-center overflow-hidden rounded bg-primary-container">
+          <span class="material-symbols-outlined text-[18px] text-on-primary-container">rocket_launch</span>
+        </div>
+        <div class="min-w-0">
+          <%= link_to "LinkNest", dashboard_path, class: "block font-headline-sm text-headline-sm font-bold text-primary" %>
+          <p class="text-[12px] text-on-surface-variant opacity-70">Pro Workspace</p>
         </div>
       </div>
-    </aside>
-
-    <div class="min-w-0 flex-1">
-      <header class="sticky top-0 z-10 border-b border-base-200 bg-base-100/95 backdrop-blur">
-        <nav class="navbar gap-4 px-4 py-3 sm:px-6 lg:px-10" aria-label="Application toolbar">
-          <div class="flex flex-1 items-center gap-3 lg:hidden">
-            <span class="flex size-10 items-center justify-center rounded-xl bg-primary font-bold text-primary-content">L</span>
-            <span class="font-bold">LinkNest</span>
-          </div>
-
-          <label class="input input-bordered hidden w-full max-w-sm items-center gap-3 bg-base-200/60 md:flex">
-            <svg class="size-4 text-base-content/45" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="m21 21-4.4-4.4"/><circle cx="11" cy="11" r="7"/>
-            </svg>
-            <input type="search" class="grow" placeholder="Search bookmarks and workspaces" disabled>
-          </label>
-
-          <div class="ml-auto flex items-center gap-2">
-            <button type="button" class="btn btn-ghost btn-circle text-base-content/50" aria-label="Notifications" disabled>
-              <svg class="size-5" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                <path d="M6.5 10a5.5 5.5 0 0 1 11 0v4l2 2H4.5l2-2v-4Z"/><path d="M10 19h4"/>
-              </svg>
-            </button>
-            <button type="button" class="btn btn-ghost btn-circle text-base-content/50" aria-label="Help" disabled>
-              <svg class="size-5" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                <circle cx="12" cy="12" r="9"/><path d="M9.7 9a2.5 2.5 0 0 1 4.8 1c0 1.8-2.5 2-2.5 3.7"/><path d="M12 17v.1"/>
-              </svg>
-            </button>
-            <span class="mx-3 hidden h-9 border-l border-base-300 sm:block"></span>
-            <span class="hidden font-semibold text-primary sm:block"><%= page_label %></span>
-            <%= button_to "Sign out", session_path, method: :delete, class: "btn btn-ghost btn-sm lg:hidden" %>
-          </div>
-        </nav>
-      </header>
-
-      <main class="mx-auto w-full max-w-7xl space-y-8 px-4 py-8 sm:px-6 lg:px-10 lg:py-12">
-        <%= yield %>
-      </main>
     </div>
-  </div>
+
+    <nav class="linknest-scrollbar flex flex-1 flex-col overflow-y-auto" aria-label="Workspace navigation">
+      <%= link_to dashboard_path, class: active_dashboard_classes do %>
+        <span class="material-symbols-outlined" style="<%= active_page == :dashboard ? "font-variation-settings: 'FILL' 1;" : "" %>">dashboard</span>
+        <span class="font-body-md">Dashboard</span>
+      <% end %>
+
+      <%= link_to workspaces_path, class: active_workspace_classes do %>
+        <span class="material-symbols-outlined" style="<%= active_page == :workspaces ? "font-variation-settings: 'FILL' 1;" : "" %>">workspaces</span>
+        <span class="font-body-md <%= "font-bold" if active_page == :workspaces %>">Workspace</span>
+      <% end %>
+
+      <a class="<%= nav_item_classes %>" href="#">
+        <span class="material-symbols-outlined">school</span>
+        <span class="font-body-md">Technical Learning</span>
+      </a>
+      <a class="<%= nav_item_classes %>" href="#">
+        <span class="material-symbols-outlined">person</span>
+        <span class="font-body-md">Personal</span>
+      </a>
+      <a class="<%= nav_item_classes %>" href="#">
+        <span class="material-symbols-outlined">archive</span>
+        <span class="font-body-md">Archive</span>
+      </a>
+
+      <% if sidebar_workspaces.any? %>
+        <div class="mt-md px-md">
+          <p class="mb-sm font-label-caps text-label-caps uppercase text-on-surface-variant">Recent</p>
+          <div class="flex flex-col gap-xs">
+            <% sidebar_workspaces.each do |workspace| %>
+              <%= link_to workspace_path(workspace), class: "flex items-center gap-sm rounded px-sm py-xs text-body-sm text-on-surface-variant transition-colors hover:bg-surface-container-highest hover:text-primary" do %>
+                <span class="material-symbols-outlined text-[16px]">folder</span>
+                <span class="truncate"><%= workspace.name.presence || "Untitled workspace" %></span>
+              <% end %>
+            <% end %>
+          </div>
+        </div>
+      <% end %>
+
+      <div class="mt-auto border-t border-outline-variant pt-sm">
+        <a class="<%= nav_item_classes %>" href="#">
+          <span class="material-symbols-outlined">inbox</span>
+          <span class="font-body-md">Inbox</span>
+          <span class="ml-auto rounded-full bg-primary-container px-xs text-[10px] text-on-primary-container">12</span>
+        </a>
+        <a class="<%= nav_item_classes %> mb-sm" href="#">
+          <span class="material-symbols-outlined">settings</span>
+          <span class="font-body-md">Settings</span>
+        </a>
+        <div class="px-md pb-md">
+          <%= link_to new_workspace_path, class: "flex w-full items-center justify-center gap-sm border border-outline-variant bg-surface px-md py-sm font-body-md text-primary transition-colors hover:bg-surface-container-high" do %>
+            <span class="material-symbols-outlined text-[18px]">add</span>
+            New Workspace
+          <% end %>
+        </div>
+      </div>
+    </nav>
+  </aside>
+
+  <header class="fixed right-0 top-0 z-40 flex h-16 w-full items-center justify-between border-b border-outline-variant bg-background px-md md:w-[calc(100%-260px)] lg:px-lg">
+    <div class="flex items-center gap-md">
+      <div class="flex items-center gap-xs border border-outline-variant bg-surface-container-low px-sm py-1 text-on-surface-variant">
+        <span class="material-symbols-outlined text-[16px]">search</span>
+        <input class="w-40 border-none bg-transparent p-0 text-body-sm placeholder:text-outline focus:ring-0 sm:w-56" placeholder="Search commands (⌘K)" type="text" disabled>
+      </div>
+      <div class="hidden items-center gap-xs text-body-sm text-on-surface-variant lg:flex">
+        <span><%= page_label %></span>
+        <span class="text-outline-variant">/</span>
+        <span class="font-code-ui text-code-ui"><%= workspace_count %> workspaces</span>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-md">
+      <button class="text-on-surface-variant transition-colors hover:text-primary" type="button" aria-label="Notifications" disabled>
+        <span class="material-symbols-outlined">notifications</span>
+      </button>
+      <button class="text-on-surface-variant transition-colors hover:text-primary" type="button" aria-label="Help" disabled>
+        <span class="material-symbols-outlined">help</span>
+      </button>
+      <div class="flex items-center gap-sm border-l border-outline-variant pl-md">
+        <span class="hidden font-body-sm font-bold text-on-surface sm:block"><%= display_name %></span>
+        <div class="flex size-8 items-center justify-center overflow-hidden rounded bg-primary-container text-on-primary-container ring-1 ring-outline">
+          <span class="font-label-caps text-label-caps"><%= display_name.first %></span>
+        </div>
+        <%= button_to session_path, method: :delete, class: "text-on-surface-variant transition-colors hover:text-primary", title: "Sign out" do %>
+          <span class="material-symbols-outlined text-[20px]">logout</span>
+        <% end %>
+      </div>
+    </div>
+  </header>
+
+  <main class="linknest-scrollbar ml-0 mt-16 h-[calc(100vh-64px)] overflow-y-auto <%= main_padding_class %> md:ml-[260px]">
+    <%= yield %>
+  </main>
 </div>
