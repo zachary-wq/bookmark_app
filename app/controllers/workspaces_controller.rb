@@ -4,6 +4,7 @@ class WorkspacesController < ApplicationController
   # GET /workspaces or /workspaces.json
   def index
     @workspaces = Current.user.workspaces.order(Arel.sql("pinned DESC NULLS LAST"), sort_order: :asc, updated_at: :desc)
+    @workspace = Current.user.workspaces.new(visibility: "private", icon: "folder", color: "primary-container")
   end
 
   # GET /workspaces/1 or /workspaces/1.json

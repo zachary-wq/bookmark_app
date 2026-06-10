@@ -1,0 +1,42 @@
+<% accent = case color
+  when "secondary-container"
+    { icon_box: "bg-secondary-container/20 border-secondary-container/30 text-secondary-container", hover: "group-hover:text-primary", stripe: nil, meta_icon: "group" }
+  when "tertiary-container"
+    { icon_box: "bg-tertiary-container/20 border-tertiary-container/30 text-tertiary", hover: "group-hover:text-tertiary", stripe: "bg-tertiary", meta_icon: "lock" }
+  else
+    { icon_box: "bg-error-container/20 border-error-container/30 text-error", hover: "group-hover:text-error", stripe: nil, meta_icon: "group" }
+  end %>
+
+<article class="group relative flex h-52 cursor-pointer flex-col justify-between overflow-hidden rounded-lg border border-outline-variant/70 bg-surface p-md transition-colors hover:border-primary/70 hover:bg-surface-container-low">
+  <% if accent[:stripe] %>
+    <div class="absolute left-0 top-0 h-full w-1 <%= accent[:stripe] %>"></div>
+  <% end %>
+
+  <div class="mb-sm flex items-start justify-between <%= "pl-sm" if accent[:stripe] %>">
+    <div class="flex size-10 items-center justify-center rounded-md border <%= accent[:icon_box] %>">
+      <span class="material-symbols-outlined"><%= icon %></span>
+    </div>
+    <button class="ln-icon-button size-8 opacity-0 group-hover:opacity-100" type="button" disabled>
+      <span class="material-symbols-outlined text-sm">more_vert</span>
+    </button>
+  </div>
+
+  <div class="mb-auto <%= "pl-sm" if accent[:stripe] %>">
+    <h3 class="font-headline-sm text-headline-sm text-on-surface transition-colors <%= accent[:hover] %>"><%= title %></h3>
+    <p class="mt-xs line-clamp-2 font-body-sm text-body-sm text-on-surface-variant"><%= description %></p>
+  </div>
+
+  <div class="mt-md flex items-center gap-md border-t border-outline-variant/40 pt-sm <%= "pl-sm" if accent[:stripe] %>">
+    <div class="flex items-center gap-xs font-code-ui text-code-ui text-on-surface-variant">
+      <span class="material-symbols-outlined text-[14px]">bookmark</span>
+      <%= bookmarks %>
+    </div>
+    <div class="flex items-center gap-xs font-code-ui text-code-ui text-on-surface-variant">
+      <span class="material-symbols-outlined text-[14px]"><%= accent[:meta_icon] %></span>
+      <%= meta %>
+    </div>
+    <% if active %>
+      <div class="ml-auto size-2 rounded-full bg-primary" title="Syncing"></div>
+    <% end %>
+  </div>
+</article>

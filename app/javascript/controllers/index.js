@@ -8,11 +8,28 @@ import { application } from "./application"
 import HelloController from "./hello_controller"
 
 import CharacterCounter from "@stimulus-components/character-counter"
+import AnimatedNumber from "@stimulus-components/animated-number"
+import CheckboxSelectAll from "@stimulus-components/checkbox-select-all"
+import Clipboard from "@stimulus-components/clipboard"
+import ColorPicker from "@stimulus-components/color-picker"
+import Confirmation from "@stimulus-components/confirmation"
+import ContentLoader from "@stimulus-components/content-loader"
+import Dialog from "@stimulus-components/dialog"
+import Dropdown from "@stimulus-components/dropdown"
+import PasswordVisibility from "@stimulus-components/password-visibility"
 
 
 //  stimulus-components start
+application.register("animated-number", AnimatedNumber)
 application.register("character-counter", CharacterCounter)
-
+application.register("checkbox-select-all", CheckboxSelectAll)
+application.register("clipboard", Clipboard)
+application.register("color-picker", ColorPicker)
+application.register("confirmation", Confirmation)
+application.register("content-loader", ContentLoader)
+application.register("dialog", Dialog)
+application.register("dropdown", Dropdown)
+application.register("password-visibility", PasswordVisibility)
 // stimulus-components end
 
 application.register("hello", HelloController)

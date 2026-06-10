@@ -3,7 +3,7 @@
 <%= render layout: "shared/authenticated_shell", locals: { active_page: :workspaces, page_label: "Workspace", content_padding: true } do %>
   <div class="mx-auto max-w-5xl">
     <% if notice.present? %>
-      <div role="alert" class="mb-md rounded border border-secondary/30 bg-secondary/10 px-md py-sm text-secondary">
+      <div role="alert" class="ln-alert mb-md border-secondary/30 bg-secondary/10 text-secondary">
         <span><%= notice %></span>
       </div>
     <% end %>
@@ -11,13 +11,13 @@
     <div class="mb-sm flex items-center gap-xs">
       <%= link_to workspaces_path, class: "flex items-center gap-xs py-1 text-on-surface-variant transition-colors hover:text-primary" do %>
         <span class="material-symbols-outlined text-[16px]">terminal</span>
-        <span class="font-label-caps text-label-caps uppercase">Workspaces</span>
+        <span class="ln-label-caps">Workspaces</span>
       <% end %>
       <span class="text-xs text-outline-variant">/</span>
-      <span class="font-label-caps text-label-caps uppercase text-on-surface-variant"><%= @workspace.name.presence || "Untitled workspace" %></span>
+      <span class="ln-label-caps"><%= @workspace.name.presence || "Untitled workspace" %></span>
     </div>
 
-    <div class="mb-lg flex items-end justify-between">
+    <div class="mb-lg flex flex-col justify-between gap-md sm:flex-row sm:items-end">
       <div>
         <button class="group flex items-center gap-sm text-left transition-opacity hover:opacity-80" type="button" disabled>
           <h1 class="font-headline-md text-headline-md text-on-surface"><%= @workspace.name.presence || "Untitled workspace" %></h1>
@@ -27,82 +27,82 @@
           <%= @workspace.description.presence || "Manage your curated resources for system design and architecture." %>
         </p>
       </div>
-      <div class="flex items-center gap-sm">
-        <%= link_to edit_workspace_path(@workspace), class: "flex items-center gap-xs border border-outline-variant bg-surface-container px-md py-sm font-bold text-on-surface transition-colors hover:bg-surface-container-highest hover:text-primary" do %>
+      <div class="flex flex-wrap items-center gap-sm">
+        <%= link_to edit_workspace_path(@workspace), class: "ln-button ln-button-secondary" do %>
           <span class="material-symbols-outlined text-[18px]">edit</span>
           Edit
         <% end %>
-        <button class="flex items-center gap-xs bg-primary px-md py-sm font-bold text-on-primary transition-opacity hover:opacity-90" type="button" disabled>
+        <button class="ln-button ln-button-primary" type="button" disabled>
           <span class="material-symbols-outlined text-[18px]">add</span>
           New Bookmark
         </button>
       </div>
     </div>
 
-    <div class="border border-outline-variant bg-surface-container">
+    <div class="ln-panel overflow-hidden p-0">
       <div class="grid grid-cols-[1fr_auto] border-b border-outline-variant bg-surface-container-high px-md py-xs">
-        <span class="font-label-caps text-label-caps uppercase text-on-surface-variant">Resource Name</span>
-        <span class="px-md font-label-caps text-label-caps uppercase text-on-surface-variant">Actions</span>
+        <span class="ln-label-caps">Resource Name</span>
+        <span class="px-md ln-label-caps">Actions</span>
       </div>
 
       <div class="divide-y divide-outline-variant/30">
         <div class="bookmark-row group">
-          <div class="flex cursor-pointer items-center gap-sm px-md py-sm transition-colors hover:bg-surface-container-highest">
+          <div class="ln-resource-row">
             <span class="material-symbols-outlined text-primary">folder_open</span>
             <span class="flex-1 font-body-md font-bold"><%= @workspace.name.presence || "System Design Masters" %></span>
             <div class="action-buttons flex items-center gap-xs">
-              <%= link_to edit_workspace_path(@workspace), class: "p-xs text-on-surface-variant transition-all hover:bg-surface-container-highest hover:text-primary", title: "Edit" do %>
+              <%= link_to edit_workspace_path(@workspace), class: "ln-icon-button size-8", title: "Edit" do %>
                 <span class="material-symbols-outlined text-[18px]">edit</span>
               <% end %>
-              <%= button_to @workspace, method: :delete, class: "p-xs text-on-surface-variant transition-all hover:bg-surface-container-highest hover:text-error", form: { data: { turbo_confirm: "Delete this workspace?" } }, title: "Delete" do %>
+              <%= button_to @workspace, method: :delete, class: "ln-icon-button size-8 hover:text-error", form: { data: { turbo_confirm: "Delete this workspace?" } }, title: "Delete" do %>
                 <span class="material-symbols-outlined text-[18px]">delete</span>
               <% end %>
             </div>
           </div>
 
           <div class="tree-line ml-xl">
-            <div class="bookmark-row group flex cursor-pointer items-center gap-sm px-md py-sm transition-colors hover:bg-surface-container-highest">
+            <div class="bookmark-row group ln-resource-row">
               <span class="material-symbols-outlined text-[20px] text-on-surface-variant">description</span>
               <div class="flex flex-col">
                 <span class="font-body-md">Load Balancing Strategies</span>
                 <span class="font-code-ui text-on-surface-variant opacity-60">highscalability.com/blog/...</span>
               </div>
               <div class="action-buttons ml-auto flex items-center gap-xs">
-                <button class="p-xs text-on-surface-variant transition-all hover:bg-surface-container-highest hover:text-primary" title="Edit" type="button" disabled>
+                <button class="ln-icon-button size-8" title="Edit" type="button" disabled>
                   <span class="material-symbols-outlined text-[18px]">edit</span>
                 </button>
-                <button class="p-xs text-on-surface-variant transition-all hover:bg-surface-container-highest hover:text-error" title="Delete" type="button" disabled>
+                <button class="ln-icon-button size-8 hover:text-error" title="Delete" type="button" disabled>
                   <span class="material-symbols-outlined text-[18px]">delete</span>
                 </button>
               </div>
             </div>
 
             <div class="bookmark-row group">
-              <div class="flex cursor-pointer items-center gap-sm px-md py-sm transition-colors hover:bg-surface-container-highest">
+              <div class="ln-resource-row">
                 <span class="material-symbols-outlined text-[20px] text-primary">folder</span>
                 <span class="flex-1 font-body-md font-bold">Case Studies</span>
                 <div class="action-buttons flex items-center gap-xs">
-                  <button class="p-xs text-on-surface-variant transition-all hover:bg-surface-container-highest hover:text-primary" title="Edit" type="button" disabled>
+                  <button class="ln-icon-button size-8" title="Edit" type="button" disabled>
                     <span class="material-symbols-outlined text-[18px]">edit</span>
                   </button>
-                  <button class="p-xs text-on-surface-variant transition-all hover:bg-surface-container-highest hover:text-error" title="Delete" type="button" disabled>
+                  <button class="ln-icon-button size-8 hover:text-error" title="Delete" type="button" disabled>
                     <span class="material-symbols-outlined text-[18px]">delete</span>
                   </button>
                 </div>
               </div>
 
               <div class="tree-line ml-xl">
-                <div class="bookmark-row group flex cursor-pointer items-center gap-sm px-md py-sm transition-colors hover:bg-surface-container-highest">
+                <div class="bookmark-row group ln-resource-row">
                   <span class="material-symbols-outlined text-[18px] text-on-surface-variant">link</span>
                   <div class="flex flex-col">
                     <span class="font-body-md">Netflix: Global Traffic Management</span>
                     <span class="font-code-ui text-on-surface-variant opacity-60">netflixtechblog.com/...</span>
                   </div>
                   <div class="action-buttons ml-auto flex items-center gap-xs">
-                    <button class="p-xs text-on-surface-variant transition-all hover:bg-surface-container-highest hover:text-primary" title="Edit" type="button" disabled>
+                    <button class="ln-icon-button size-8" title="Edit" type="button" disabled>
                       <span class="material-symbols-outlined text-[18px]">edit</span>
                     </button>
-                    <button class="p-xs text-on-surface-variant transition-all hover:bg-surface-container-highest hover:text-error" title="Delete" type="button" disabled>
+                    <button class="ln-icon-button size-8 hover:text-error" title="Delete" type="button" disabled>
                       <span class="material-symbols-outlined text-[18px]">delete</span>
                     </button>
                   </div>
@@ -113,31 +113,31 @@
         </div>
 
         <div class="bookmark-row group">
-          <div class="flex cursor-pointer items-center gap-sm px-md py-sm transition-colors hover:bg-surface-container-highest">
+          <div class="ln-resource-row">
             <span class="material-symbols-outlined text-primary">folder</span>
             <span class="flex-1 font-body-md font-bold">Backend Engineering</span>
             <div class="action-buttons flex items-center gap-xs">
-              <button class="p-xs text-on-surface-variant transition-all hover:bg-surface-container-highest hover:text-primary" title="Edit" type="button" disabled>
+              <button class="ln-icon-button size-8" title="Edit" type="button" disabled>
                 <span class="material-symbols-outlined text-[18px]">edit</span>
               </button>
-              <button class="p-xs text-on-surface-variant transition-all hover:bg-surface-container-highest hover:text-error" title="Delete" type="button" disabled>
+              <button class="ln-icon-button size-8 hover:text-error" title="Delete" type="button" disabled>
                 <span class="material-symbols-outlined text-[18px]">delete</span>
               </button>
             </div>
           </div>
         </div>
 
-        <div class="bookmark-row group flex cursor-pointer items-center gap-sm px-md py-sm transition-colors hover:bg-surface-container-highest">
+        <div class="bookmark-row group ln-resource-row">
           <span class="material-symbols-outlined text-[20px] text-secondary">star</span>
           <div class="flex flex-col">
             <span class="font-body-md">Distributed Systems Whitepaper</span>
             <span class="font-code-ui text-on-surface-variant opacity-60">arxiv.org/abs/distributed-systems</span>
           </div>
           <div class="action-buttons ml-auto flex items-center gap-xs">
-            <button class="p-xs text-on-surface-variant transition-all hover:bg-surface-container-highest hover:text-primary" title="Edit" type="button" disabled>
+            <button class="ln-icon-button size-8" title="Edit" type="button" disabled>
               <span class="material-symbols-outlined text-[18px]">edit</span>
             </button>
-            <button class="p-xs text-on-surface-variant transition-all hover:bg-surface-container-highest hover:text-error" title="Delete" type="button" disabled>
+            <button class="ln-icon-button size-8 hover:text-error" title="Delete" type="button" disabled>
               <span class="material-symbols-outlined text-[18px]">delete</span>
             </button>
           </div>
@@ -145,7 +145,7 @@
       </div>
     </div>
 
-    <div class="mt-md flex items-center justify-between text-on-surface-variant">
+    <div class="mt-md flex flex-col justify-between gap-sm text-on-surface-variant sm:flex-row sm:items-center">
       <span class="font-body-sm">4 Folders · 128 Bookmarks</span>
       <div class="flex gap-md">
         <button class="flex items-center gap-xs transition-colors hover:text-primary" type="button" disabled>
@@ -161,7 +161,7 @@
   </div>
 
   <div class="fixed bottom-lg right-lg flex flex-col gap-sm">
-    <button class="flex size-12 items-center justify-center rounded-full bg-primary text-on-primary shadow-xl transition-transform hover:scale-110" type="button" disabled>
+    <button class="flex size-12 items-center justify-center rounded-full bg-primary text-on-primary shadow-xl transition-transform hover:scale-105" type="button" disabled>
       <span class="material-symbols-outlined">add</span>
     </button>
   </div>

@@ -1,0 +1,194 @@
+<% display_name = local_assigns.fetch(:display_name) %>
+<% workspace_action_path = local_assigns.fetch(:workspace_action_path) %>
+<% workspace_count = local_assigns.fetch(:workspace_count, 12) %>
+<% workspace_count_label = local_assigns.fetch(:workspace_count_label, workspace_count.to_s) %>
+<% animated_workspace_count = local_assigns.fetch(:animated_workspace_count, false) %>
+
+<div class="ln-page">
+  <section class="flex flex-col gap-sm">
+    <h1 class="font-headline-lg text-headline-lg text-on-surface">Good morning, <%= display_name %>.</h1>
+    <div class="flex flex-wrap items-center gap-sm">
+      <span class="font-body-lg text-body-lg text-on-surface-variant">
+        You have <strong class="font-bold text-primary">12 items</strong> in your Inbox to sort.
+      </span>
+      <a class="font-body-md text-body-md text-secondary underline decoration-secondary/30 underline-offset-4 transition-colors hover:text-secondary-fixed" href="#">Go to Inbox</a>
+    </div>
+  </section>
+
+  <section class="flex flex-wrap items-center gap-md">
+    <%= link_to workspace_action_path, class: "ln-button ln-button-primary" do %>
+      <span class="material-symbols-outlined text-[18px]">add_circle</span>
+      New Workspace
+    <% end %>
+    <button class="ln-button ln-button-secondary" type="button" disabled>
+      <span class="material-symbols-outlined text-[18px]">chrome_reader_mode</span>
+      Import Chrome Bookmarks
+    </button>
+    <button class="ln-button ln-button-secondary" type="button" disabled>
+      <span class="material-symbols-outlined text-[18px]">share</span>
+      Share Workspace
+    </button>
+  </section>
+
+  <div class="grid grid-cols-12 gap-lg">
+    <div class="col-span-12 flex flex-col gap-lg lg:col-span-8">
+      <section class="grid grid-cols-2 gap-md md:grid-cols-4">
+        <div class="ln-stat-card">
+          <div class="mb-xs flex items-center gap-sm text-on-surface-variant">
+            <span class="material-symbols-outlined text-[20px]">workspaces</span>
+            <span class="ln-label-caps">Workspaces</span>
+          </div>
+          <% if animated_workspace_count %>
+            <span data-testid="workspace-count" class="font-headline-md text-headline-md text-primary" data-controller="animated-number" data-animated-number-start-value="0" data-animated-number-end-value="<%= workspace_count.to_i %>" data-animated-number-duration-value="700"><%= workspace_count_label %></span>
+          <% else %>
+            <span class="font-headline-md text-headline-md text-primary"><%= workspace_count_label %></span>
+          <% end %>
+        </div>
+
+        <div class="ln-stat-card">
+          <div class="mb-xs flex items-center gap-sm text-on-surface-variant">
+            <span class="material-symbols-outlined text-[20px]">bookmarks</span>
+            <span class="ln-label-caps">Bookmarks</span>
+          </div>
+          <span class="font-headline-md text-headline-md text-primary">1,248</span>
+        </div>
+
+        <div class="ln-stat-card">
+          <div class="mb-xs flex items-center gap-sm text-on-surface-variant">
+            <span class="material-symbols-outlined text-[20px]">label</span>
+            <span class="ln-label-caps">Tags</span>
+          </div>
+          <span class="font-headline-md text-headline-md text-primary">84</span>
+        </div>
+
+        <div class="ln-stat-card">
+          <div class="mb-xs flex items-center gap-sm text-on-surface-variant">
+            <span class="material-symbols-outlined text-[20px]">browser_updated</span>
+            <span class="ln-label-caps">Browsers</span>
+          </div>
+          <span class="font-headline-md text-headline-md text-primary">3</span>
+        </div>
+      </section>
+
+      <section id="recent-links" class="ln-panel flex flex-col gap-md">
+        <div class="flex items-center justify-between">
+          <h2 class="flex items-center gap-sm font-headline-sm text-headline-sm text-on-surface">
+            <span class="material-symbols-outlined text-[20px] text-on-surface-variant">schedule</span>
+            Recently Added
+          </h2>
+          <button class="ln-button ln-button-ghost min-h-8 px-sm py-xs font-code-ui text-code-ui" type="button" disabled>
+            View All
+            <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 gap-md md:grid-cols-2">
+          <% [
+            ["code_blocks", "rails/rails", "github.com/rails/rails", "GITHUB", "2 mins ago"],
+            ["description", "Tailwind CSS Documentation", "tailwindcss.com/docs", "DOCS", "1 hour ago"],
+            ["palette", "Mobbin - UI Design Patterns", "mobbin.com/design", "DESIGN", "3 hours ago"],
+            ["play_circle", "Building a Pro-Level SaaS", "youtube.com/watch?v=123", "VIDEO", "Yesterday"]
+          ].each do |icon, title, url, label, added| %>
+            <div class="ln-card group flex cursor-pointer items-start gap-md hover:border-primary/50 hover:bg-surface-container">
+              <div class="flex size-8 shrink-0 items-center justify-center rounded border border-outline-variant/50 bg-surface-container-highest">
+                <span class="material-symbols-outlined text-[16px] text-on-surface-variant"><%= icon %></span>
+              </div>
+              <div class="flex min-w-0 flex-col gap-xs">
+                <span class="truncate font-body-md text-body-md font-bold text-on-surface transition-colors group-hover:text-primary"><%= title %></span>
+                <span class="truncate font-code-ui text-code-ui text-on-surface-variant"><%= url %></span>
+                <div class="mt-xs flex items-center gap-sm">
+                  <span class="rounded border border-outline-variant/30 bg-surface-container-highest px-sm py-[2px] font-label-caps text-label-caps text-on-surface-variant"><%= label %></span>
+                  <span class="font-code-ui text-[10px] text-on-surface-variant/50"><%= added %></span>
+                </div>
+              </div>
+            </div>
+          <% end %>
+        </div>
+      </section>
+
+      <section id="sessions" class="ln-panel flex flex-col gap-md">
+        <h2 class="flex items-center gap-sm font-headline-sm text-headline-sm text-on-surface">
+          <span class="material-symbols-outlined text-[20px] text-on-surface-variant">tab_group</span>
+          Active Sessions
+        </h2>
+
+        <div class="overflow-hidden rounded-lg border border-outline-variant/50 bg-surface-container-low">
+          <% [
+            ["bg-secondary", "text-secondary", "group-hover:text-secondary", "Research on Rails 8", "12 tabs"],
+            ["bg-tertiary", "text-tertiary", "group-hover:text-tertiary", "Figma Plugin API Docs", "5 tabs"],
+            ["bg-primary", "text-primary", "group-hover:text-primary", "Weekend Travel Plans", "8 tabs"]
+          ].each_with_index do |(bar_class, icon_class, hover_class, title, tabs), index| %>
+            <div class="group flex cursor-pointer items-center justify-between p-sm transition-colors hover:bg-surface-container <%= "border-b border-outline-variant/30" unless index == 2 %>">
+              <div class="flex min-w-0 items-center gap-md">
+                <div class="h-8 w-2 shrink-0 rounded-full <%= bar_class %> opacity-50 transition-opacity group-hover:opacity-100"></div>
+                <span class="material-symbols-outlined <%= icon_class %>">folder</span>
+                <span class="truncate font-body-md text-body-md text-on-surface transition-colors <%= hover_class %>"><%= title %></span>
+              </div>
+              <div class="flex shrink-0 items-center gap-sm pr-sm">
+                <span class="rounded border border-outline-variant/30 bg-surface-container-highest px-sm py-xs font-code-ui text-code-ui text-on-surface-variant"><%= tabs %></span>
+                <button class="text-on-surface-variant opacity-0 transition-opacity hover:text-primary group-hover:opacity-100" type="button" disabled>
+                  <span class="material-symbols-outlined text-[18px]">open_in_new</span>
+                </button>
+              </div>
+            </div>
+          <% end %>
+        </div>
+      </section>
+    </div>
+
+    <div class="col-span-12 flex flex-col gap-lg lg:col-span-4">
+      <section class="ln-panel flex flex-col gap-md border-primary/30">
+        <div class="flex items-center gap-sm">
+          <span class="material-symbols-outlined text-primary">magic_button</span>
+          <h2 class="font-headline-sm text-headline-sm font-bold text-primary">AI Insights</h2>
+        </div>
+        <div class="flex flex-col gap-sm">
+          <div class="group cursor-pointer rounded-lg border border-outline-variant/50 bg-surface-container-low p-sm transition-colors hover:border-primary/50 hover:bg-surface-container">
+            <p class="mb-sm font-body-sm text-body-sm leading-relaxed text-on-surface">
+              Move <strong class="text-on-background">"PostgreSQL Tuning Guide"</strong> to Technical Learning workspace?
+            </p>
+            <div class="flex items-center gap-sm">
+              <button class="rounded-md bg-primary/10 px-sm py-[4px] font-label-caps text-label-caps text-primary transition-colors hover:bg-primary/20" type="button" disabled>Approve</button>
+              <button class="rounded-md px-sm py-[4px] font-label-caps text-label-caps text-on-surface-variant transition-colors hover:bg-surface-container-high hover:text-on-surface" type="button" disabled>Dismiss</button>
+            </div>
+          </div>
+
+          <div class="group cursor-pointer rounded-lg border border-outline-variant/50 bg-surface-container-low p-sm transition-colors hover:border-primary/50 hover:bg-surface-container">
+            <div class="flex items-start gap-sm">
+              <span class="material-symbols-outlined mt-[2px] text-[16px] text-secondary">summarize</span>
+              <div>
+                <p class="font-body-sm text-body-sm leading-relaxed text-on-surface">
+                  Summarized <strong class="text-on-background">5 new articles</strong> regarding React 19 architecture for you.
+                </p>
+                <button class="mt-xs inline-flex items-center gap-xs font-code-ui text-[11px] text-secondary underline-offset-2 hover:underline" type="button" disabled>
+                  Read Summary
+                  <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="status" class="ln-panel-muted flex flex-col gap-sm">
+        <h3 class="ln-label-caps">System Status</h3>
+        <div class="flex flex-col gap-xs font-code-ui text-code-ui text-on-surface-variant">
+          <div class="flex items-center justify-between">
+            <span class="flex items-center gap-sm">
+              <span class="size-1.5 rounded-full bg-secondary"></span>
+              Sync Status
+            </span>
+            <span>Up to date</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="flex items-center gap-sm">
+              <span class="material-symbols-outlined text-[14px]">cloud</span>
+              Storage Used
+            </span>
+            <span>12.4 MB</span>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>

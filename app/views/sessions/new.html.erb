@@ -1,11 +1,11 @@
 <% content_for :title, "Sign In | LinkNest" %>
 
-<div class="min-h-screen bg-background text-on-background">
+<div data-theme="linknest" class="min-h-screen bg-background text-on-background">
   <main class="flex min-h-screen flex-col lg:flex-row">
-    <section class="hidden w-1/2 flex-col justify-between overflow-hidden border-r border-outline-variant bg-surface-container p-xl lg:flex">
+    <section class="ln-auth-side">
       <div>
         <%= link_to root_path, class: "inline-flex items-center gap-sm text-on-surface" do %>
-          <span class="flex size-9 items-center justify-center rounded bg-primary-container text-on-primary-container">
+          <span class="ln-brand-mark">
             <span class="material-symbols-outlined text-[20px]">hub</span>
           </span>
           <span class="font-headline-sm text-headline-sm font-bold">LinkNest</span>
@@ -15,33 +15,33 @@
       <div class="max-w-[520px] space-y-xl">
         <div>
           <p class="mb-sm font-label-caps text-label-caps uppercase text-primary">Workspace OS</p>
-          <h1 class="mb-md font-headline-lg text-headline-lg text-inverse-surface">Intelligent Workspace Management</h1>
+          <h1 class="mb-md font-headline-lg text-headline-lg text-on-surface">Intelligent Workspace Management</h1>
           <p class="font-body-lg text-body-lg text-on-surface-variant">
             Centralize links, browser sessions, and project context in a focused LinkNest workspace.
           </p>
         </div>
 
         <div class="space-y-md">
-          <div class="flex gap-md border border-outline-variant/40 bg-surface-container-low p-md">
+          <div class="ln-auth-feature">
             <span class="material-symbols-outlined text-primary">auto_awesome</span>
             <div>
-              <h3 class="font-headline-sm text-headline-sm text-inverse-surface">Organize with AI</h3>
+              <h3 class="font-headline-sm text-headline-sm text-on-surface">Organize with AI</h3>
               <p class="mt-xs font-body-sm text-on-surface-variant">Cluster resources, detect topics, and keep research trees navigable.</p>
             </div>
           </div>
 
-          <div class="flex gap-md border border-outline-variant/40 bg-surface-container-low p-md">
+          <div class="ln-auth-feature">
             <span class="material-symbols-outlined text-secondary">sync</span>
             <div>
-              <h3 class="font-headline-sm text-headline-sm text-inverse-surface">Cross-browser Sync</h3>
+              <h3 class="font-headline-sm text-headline-sm text-on-surface">Cross-browser Sync</h3>
               <p class="mt-xs font-body-sm text-on-surface-variant">Capture active tabs from every browser context without losing momentum.</p>
             </div>
           </div>
 
-          <div class="flex gap-md border border-outline-variant/40 bg-surface-container-low p-md">
+          <div class="ln-auth-feature">
             <span class="material-symbols-outlined text-tertiary">verified_user</span>
             <div>
-              <h3 class="font-headline-sm text-headline-sm text-inverse-surface">Secure Collaboration</h3>
+              <h3 class="font-headline-sm text-headline-sm text-on-surface">Secure Collaboration</h3>
               <p class="mt-xs font-body-sm text-on-surface-variant">Share curated workspaces while keeping personal research private.</p>
             </div>
           </div>
@@ -54,29 +54,29 @@
       </div>
     </section>
 
-    <section class="flex min-h-screen flex-1 items-center justify-center px-md py-xl lg:w-1/2">
+    <section class="ln-auth-main">
       <div class="w-full max-w-[440px]">
         <div class="mb-xl flex items-center gap-sm lg:hidden">
-          <span class="flex size-9 items-center justify-center rounded bg-primary-container text-on-primary-container">
+          <span class="ln-brand-mark">
             <span class="material-symbols-outlined text-[20px]">hub</span>
           </span>
           <span class="font-headline-sm text-headline-sm font-bold">LinkNest</span>
         </div>
 
         <div class="mb-lg">
-          <h2 class="font-headline-lg text-headline-lg text-inverse-surface">Sign In</h2>
+          <h2 class="font-headline-lg text-headline-lg text-on-surface">Sign In</h2>
           <p class="mt-xs font-body-md text-on-surface-variant">Access your workspace command center.</p>
         </div>
 
         <% if flash[:alert] %>
-          <div role="alert" class="mb-md flex items-start gap-sm border border-error/30 bg-error/10 p-md text-error">
+          <div role="alert" class="ln-alert mb-md flex items-start gap-sm border-error/30 bg-error/10 p-md text-error">
             <span class="material-symbols-outlined mt-[2px] text-[18px]">warning</span>
             <span class="font-body-sm"><%= flash[:alert] %></span>
           </div>
         <% end %>
 
         <% if flash[:notice] %>
-          <div role="status" class="mb-md flex items-start gap-sm border border-secondary/30 bg-secondary/10 p-md text-secondary">
+          <div role="status" class="ln-alert mb-md flex items-start gap-sm border-secondary/30 bg-secondary/10 p-md text-secondary">
             <span class="material-symbols-outlined mt-[2px] text-[18px]">check_circle</span>
             <span class="font-body-sm"><%= flash[:notice] %></span>
           </div>
@@ -84,19 +84,24 @@
 
         <%= form_with url: session_path, class: "space-y-md" do |form| %>
           <fieldset class="space-y-xs">
-            <%= form.label :email_address, "Email Address", class: "block font-body-sm font-medium text-on-surface" %>
-            <%= form.email_field :email_address, required: true, autofocus: true, autocomplete: "username", placeholder: "name@company.com", value: params[:email_address], class: "w-full rounded border border-outline-variant bg-surface-container-low px-md py-sm font-body-md text-on-surface outline-none transition-colors placeholder:text-on-surface-variant/60 focus:border-primary focus:ring-1 focus:ring-primary" %>
+            <%= form.label :email_address, "Email Address", class: "ln-label" %>
+            <%= form.email_field :email_address, required: true, autofocus: true, autocomplete: "username", placeholder: "name@company.com", value: params[:email_address], class: "ln-input" %>
           </fieldset>
 
           <fieldset class="space-y-xs">
             <div class="flex items-center justify-between">
-              <%= form.label :password, "Password", class: "block font-body-sm font-medium text-on-surface" %>
+              <%= form.label :password, "Password", class: "ln-label" %>
               <%= link_to "Forgot Password?", new_password_path, class: "font-body-sm text-primary transition-colors hover:text-primary-fixed" %>
             </div>
-            <%= form.password_field :password, required: true, autocomplete: "current-password", placeholder: "Enter your password", maxlength: 72, class: "w-full rounded border border-outline-variant bg-surface-container-low px-md py-sm font-body-md text-on-surface outline-none transition-colors placeholder:text-on-surface-variant/60 focus:border-primary focus:ring-1 focus:ring-primary" %>
+            <div class="ln-password-field relative" data-controller="password-visibility">
+              <%= form.password_field :password, required: true, autocomplete: "current-password", placeholder: "Enter your password", maxlength: 72, class: "ln-input pr-xl", data: { password_visibility_target: "input" } %>
+              <button class="absolute right-sm top-1/2 flex -translate-y-1/2 items-center text-on-surface-variant transition-colors hover:text-primary" type="button" data-action="password-visibility#toggle" aria-label="Toggle password visibility" title="Toggle password visibility">
+                <span class="material-symbols-outlined ln-password-toggle-icon" aria-hidden="true"></span>
+              </button>
+            </div>
           </fieldset>
 
-          <button type="submit" class="flex w-full items-center justify-center gap-sm rounded bg-primary px-md py-sm font-body-md font-bold text-on-primary shadow-[0_0_20px_rgba(195,192,255,0.18)] transition-colors hover:bg-primary-fixed hover:text-on-primary-fixed">
+          <button type="submit" class="ln-button ln-button-primary w-full">
             <span>Sign In</span>
             <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
           </button>

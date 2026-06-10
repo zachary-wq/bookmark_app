@@ -1,11 +1,11 @@
 <% content_for :title, "Create an Account | LinkNest" %>
 
-<div class="min-h-screen bg-background text-on-background">
+<div data-theme="linknest" class="min-h-screen bg-background text-on-background">
   <main class="flex min-h-screen flex-col lg:flex-row">
-    <section class="hidden w-1/2 flex-col justify-between overflow-hidden border-r border-outline-variant bg-surface-container p-xl lg:flex">
+    <section class="ln-auth-side">
       <div>
         <%= link_to root_path, class: "inline-flex items-center gap-sm text-on-surface" do %>
-          <span class="flex size-9 items-center justify-center rounded bg-secondary-container text-on-secondary-container">
+          <span class="ln-brand-mark">
             <span class="material-symbols-outlined text-[20px]">layers</span>
           </span>
           <span class="font-headline-sm text-headline-sm font-bold">LinkNest</span>
@@ -22,13 +22,13 @@
         </div>
 
         <div class="grid gap-md">
-          <div class="border border-outline-variant/40 bg-surface-container-low p-md">
+          <div class="ln-auth-feature flex-col">
             <span class="material-symbols-outlined mb-sm text-primary">account_tree</span>
             <h3 class="font-headline-sm text-headline-sm text-on-surface">Unified Link Management</h3>
             <p class="mt-xs font-body-sm text-on-surface-variant">Collect links, notes, and sessions into one workspace tree.</p>
           </div>
 
-          <div class="border border-outline-variant/40 bg-surface-container-low p-md">
+          <div class="ln-auth-feature flex-col">
             <span class="material-symbols-outlined mb-sm text-secondary">tab_group</span>
             <h3 class="font-headline-sm text-headline-sm text-on-surface">Session Snapshots</h3>
             <p class="mt-xs font-body-sm text-on-surface-variant">Save active windows and restore project context when work resumes.</p>
@@ -52,10 +52,10 @@
       </div>
     </section>
 
-    <section class="flex min-h-screen flex-1 items-center justify-center px-md py-xl lg:w-1/2">
+    <section class="ln-auth-main">
       <div class="w-full max-w-[460px]">
         <div class="mb-xl flex items-center gap-sm lg:hidden">
-          <span class="flex size-9 items-center justify-center rounded bg-secondary-container text-on-secondary-container">
+          <span class="ln-brand-mark">
             <span class="material-symbols-outlined text-[20px]">layers</span>
           </span>
           <span class="font-headline-sm text-headline-sm font-bold">LinkNest</span>
@@ -67,11 +67,11 @@
         </div>
 
         <div class="mb-md grid grid-cols-2 gap-sm">
-          <button type="button" class="flex items-center justify-center gap-sm rounded border border-outline-variant bg-surface-container-low px-md py-sm font-body-sm text-on-surface-variant" disabled>
+          <button type="button" class="ln-button ln-button-secondary w-full font-body-sm" disabled>
             <span class="material-symbols-outlined text-[17px]">public</span>
             <span>Google</span>
           </button>
-          <button type="button" class="flex items-center justify-center gap-sm rounded border border-outline-variant bg-surface-container-low px-md py-sm font-body-sm text-on-surface-variant" disabled>
+          <button type="button" class="ln-button ln-button-secondary w-full font-body-sm" disabled>
             <span class="material-symbols-outlined text-[17px]">code</span>
             <span>GitHub</span>
           </button>
@@ -84,14 +84,14 @@
         </div>
 
         <% if flash[:alert] %>
-          <div role="alert" class="mb-md flex items-start gap-sm border border-error/30 bg-error/10 p-md text-error">
+          <div role="alert" class="ln-alert mb-md flex items-start gap-sm border-error/30 bg-error/10 p-md text-error">
             <span class="material-symbols-outlined mt-[2px] text-[18px]">warning</span>
             <span class="font-body-sm"><%= flash[:alert] %></span>
           </div>
         <% end %>
 
         <% if @user.errors.any? %>
-          <div role="alert" class="mb-md border border-error/30 bg-error/10 p-md text-error">
+          <div role="alert" class="ln-alert mb-md border-error/30 bg-error/10 p-md text-error">
             <div class="flex items-center gap-sm font-body-md font-bold">
               <span class="material-symbols-outlined text-[18px]">error</span>
               <span>Could not create account</span>
@@ -106,13 +106,18 @@
 
         <%= form_with model: @user, url: registration_path, class: "space-y-md" do |form| %>
           <fieldset class="space-y-xs">
-            <%= form.label :email_address, "Email Address", class: "block font-body-sm font-medium text-on-surface" %>
-            <%= form.email_field :email_address, required: true, autofocus: true, autocomplete: "username", placeholder: "name@company.com", class: "w-full rounded border border-outline-variant bg-surface-container-low px-md py-sm font-body-md text-on-surface outline-none transition-colors placeholder:text-on-surface-variant/60 focus:border-primary focus:ring-1 focus:ring-primary" %>
+            <%= form.label :email_address, "Email Address", class: "ln-label" %>
+            <%= form.email_field :email_address, required: true, autofocus: true, autocomplete: "username", placeholder: "name@company.com", class: "ln-input" %>
           </fieldset>
 
           <fieldset class="space-y-xs">
-            <%= form.label :password, "Password", class: "block font-body-sm font-medium text-on-surface" %>
-            <%= form.password_field :password, required: true, autocomplete: "new-password", placeholder: "Create a password", maxlength: 72, minlength: 8, class: "w-full rounded border border-outline-variant bg-surface-container-low px-md py-sm font-body-md text-on-surface outline-none transition-colors placeholder:text-on-surface-variant/60 focus:border-primary focus:ring-1 focus:ring-primary" %>
+            <%= form.label :password, "Password", class: "ln-label" %>
+            <div class="ln-password-field relative" data-controller="password-visibility">
+              <%= form.password_field :password, required: true, autocomplete: "new-password", placeholder: "Create a password", maxlength: 72, minlength: 8, class: "ln-input pr-xl", data: { password_visibility_target: "input" } %>
+              <button class="absolute right-sm top-1/2 flex -translate-y-1/2 items-center text-on-surface-variant transition-colors hover:text-primary" type="button" data-action="password-visibility#toggle" aria-label="Toggle password visibility" title="Toggle password visibility">
+                <span class="material-symbols-outlined ln-password-toggle-icon" aria-hidden="true"></span>
+              </button>
+            </div>
             <div class="grid grid-cols-4 gap-xs">
               <span class="h-1 rounded-full bg-primary"></span>
               <span class="h-1 rounded-full bg-primary/70"></span>
@@ -122,11 +127,16 @@
           </fieldset>
 
           <fieldset class="space-y-xs">
-            <%= form.label :password_confirmation, "Confirm Password", class: "block font-body-sm font-medium text-on-surface" %>
-            <%= form.password_field :password_confirmation, required: true, autocomplete: "new-password", placeholder: "Confirm your password", maxlength: 72, class: "w-full rounded border border-outline-variant bg-surface-container-low px-md py-sm font-body-md text-on-surface outline-none transition-colors placeholder:text-on-surface-variant/60 focus:border-primary focus:ring-1 focus:ring-primary" %>
+            <%= form.label :password_confirmation, "Confirm Password", class: "ln-label" %>
+            <div class="ln-password-field relative" data-controller="password-visibility">
+              <%= form.password_field :password_confirmation, required: true, autocomplete: "new-password", placeholder: "Confirm your password", maxlength: 72, class: "ln-input pr-xl", data: { password_visibility_target: "input" } %>
+              <button class="absolute right-sm top-1/2 flex -translate-y-1/2 items-center text-on-surface-variant transition-colors hover:text-primary" type="button" data-action="password-visibility#toggle" aria-label="Toggle password visibility" title="Toggle password visibility">
+                <span class="material-symbols-outlined ln-password-toggle-icon" aria-hidden="true"></span>
+              </button>
+            </div>
           </fieldset>
 
-          <button type="submit" class="flex w-full items-center justify-center gap-sm rounded bg-secondary px-md py-sm font-body-md font-bold text-on-secondary shadow-[0_0_20px_rgba(137,206,255,0.15)] transition-colors hover:bg-secondary-fixed hover:text-on-secondary-fixed">
+          <button type="submit" class="ln-button ln-button-primary w-full">
             <span>Get Started</span>
             <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
           </button>

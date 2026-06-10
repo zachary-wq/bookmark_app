@@ -19,6 +19,6 @@ class DashboardsControllerTest < ActionDispatch::IntegrationTest
     assert_select "a[href=?]", workspaces_path, minimum: 1
     assert_select "h2", "AI Insights"
     assert_select "form[action=?]", session_path
-    assert_select "input[disabled][placeholder=?]", "Search commands (⌘K)"
+    assert_select "input[disabled][placeholder=?]", "Search commands, workspaces, links..."
   end
 end

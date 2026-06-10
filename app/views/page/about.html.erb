@@ -1,2 +1,24 @@
-<h1>Page#about</h1>
-<p>Find me in app/views/page/about.html.erb</p>
+<% content_for :title, "About | LinkNest" %>
+
+<div data-theme="linknest" class="min-h-screen bg-background text-on-background font-body-md antialiased">
+  <main class="mx-auto flex min-h-screen w-full max-w-3xl flex-col justify-center gap-lg px-md py-xl">
+    <%= link_to root_path, class: "inline-flex w-fit items-center gap-sm text-on-surface" do %>
+      <span class="ln-brand-mark">
+        <span class="material-symbols-outlined text-[20px]">hub</span>
+      </span>
+      <span class="font-headline-sm text-headline-sm font-bold text-primary">LinkNest</span>
+    <% end %>
+
+    <section class="ln-panel">
+      <p class="mb-sm font-label-caps text-label-caps uppercase text-primary">About</p>
+      <h1 class="font-headline-lg text-headline-lg text-on-surface">A focused workspace for bookmarks and browser sessions.</h1>
+      <p class="mt-md font-body-lg text-body-lg text-on-surface-variant">
+        LinkNest keeps project links, saved tabs, tags, and workspace context in one dark, structured command center.
+      </p>
+      <div class="mt-lg flex flex-wrap gap-sm">
+        <%= link_to "Open dashboard", dashboard_path, class: "ln-button ln-button-primary" %>
+        <%= link_to "Back home", root_path, class: "ln-button ln-button-secondary" %>
+      </div>
+    </section>
+  </main>
+</div>

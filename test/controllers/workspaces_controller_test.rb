@@ -25,7 +25,8 @@ class WorkspacesControllerTest < ActionDispatch::IntegrationTest
     end
     assert_select "#workspace_#{@workspace.id}", text: /MyString/
     assert_select "#workspace_#{workspaces(:two).id}", count: 0
-    assert_select "h3", "Workspace Info"
+    assert_select "button[data-action=?]", "dialog#open", text: /New Workspace/
+    assert_select "dialog[data-dialog-target=?]", "dialog"
   end
 
   test "index json defaults to current users workspaces" do

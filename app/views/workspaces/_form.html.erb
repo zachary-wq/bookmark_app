@@ -1,61 +1,97 @@
-<%= form_with(model: workspace, class: "space-y-lg") do |form| %>
-  <% if workspace.errors.any? %>
-    <div role="alert" class="flex items-start gap-sm border border-error/30 bg-error/10 p-md text-error">
-      <span class="material-symbols-outlined mt-[2px] text-[18px]">warning</span>
-      <div>
-        <p class="font-body-md font-bold"><%= pluralize(workspace.errors.count, "error") %> prevented this workspace from being saved.</p>
-        <ul class="mt-sm list-disc space-y-xs pl-md font-body-sm text-on-surface">
-          <% workspace.errors.each do |error| %>
-            <li><%= error.full_message %></li>
-          <% end %>
-        </ul>
+<% modal = local_assigns.fetch(:modal, false) %>
+<% selected_color = workspace.color.presence || "primary-container" %>
+<% color_options = [
+  ["primary-container", "bg-primary-container", "ring-primary"],
+  ["secondary-container", "bg-secondary-container"],
+  ["tertiary-container", "bg-tertiary-container"],
+  ["error-container", "bg-error-container"]
+] %>
+<% body_class = modal ? "linknest-scrollbar flex max-h-[716px] flex-col gap-lg overflow-y-auto p-lg" : "flex max-h-[716px] flex-col gap-lg overflow-y-auto" %>
+<% footer_class = modal ? "flex flex-wrap justify-end gap-md border-t border-outline-variant bg-surface-container-low p-lg" : "mt-lg flex flex-wrap justify-end gap-md border-t border-outline-variant bg-surface-container-low pt-lg" %>
+
+<%= form_with(model: workspace, class: "flex min-h-0 flex-col") do |form| %>
+  <%= form.hidden_field :visibility, value: workspace.visibility.presence || "private" %>
+  <%= form.hidden_field :icon, value: workspace.icon.presence || "extension" %>
+
+  <div class="<%= body_class %>">
+    <% if workspace.errors.any? %>
+      <div role="alert" class="ln-alert flex items-start gap-sm border-error/30 bg-error/10 p-md text-error">
+        <span class="material-symbols-outlined mt-[2px] text-[18px]">warning</span>
+        <div>
+          <p class="font-body-md font-bold"><%= pluralize(workspace.errors.count, "error") %> prevented this workspace from being saved.</p>
+          <ul class="mt-sm list-disc space-y-xs pl-md font-body-sm text-on-surface">
+            <% workspace.errors.each do |error| %>
+              <li><%= error.full_message %></li>
+            <% end %>
+          </ul>
+        </div>
       </div>
+    <% end %>
+
+    <fieldset class="flex flex-col gap-sm">
+      <%= form.label :name, "Workspace Name", class: "ln-label-caps" %>
+      <%= form.text_field :name, class: "ln-input", placeholder: "e.g. Q4 Marketing Campaign" %>
+    </fieldset>
+
+    <fieldset class="flex flex-col gap-sm">
+      <%= form.label :description, class: "ln-label-caps" do %>
+        Description <span class="text-on-surface-variant/50 normal-case">(Optional)</span>
+      <% end %>
+      <%= form.textarea :description, class: "ln-input min-h-24 resize-none", placeholder: "Briefly describe the purpose of this workspace...", rows: 3 %>
+    </fieldset>
+
+    <div class="grid grid-cols-1 gap-lg md:grid-cols-2">
+      <fieldset class="flex flex-col gap-sm">
+        <label class="ln-label-caps">Privacy</label>
+        <div class="flex min-h-12 items-center justify-between rounded-lg border border-outline-variant bg-surface-container-low p-sm">
+          <div class="flex items-center gap-sm pl-sm">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-variant">lock</span>
+            <span class="font-body-md text-body-md text-on-surface">Private</span>
+          </div>
+          <button class="relative h-5 w-10 rounded-full bg-surface-container-highest transition-colors focus:outline-none" type="button" aria-label="Private workspace">
+            <span class="absolute left-1 top-1 size-3 rounded-full bg-on-surface-variant transition-transform"></span>
+          </button>
+        </div>
+      </fieldset>
+
+      <fieldset class="flex flex-col gap-sm">
+        <%= form.label :color, "Theme Accent", class: "ln-label-caps" %>
+        <div class="flex min-h-12 items-center gap-sm">
+          <% color_options.each do |value, color_class, ring_class| %>
+            <label class="cursor-pointer">
+              <%= form.radio_button :color, value, checked: selected_color == value, class: "sr-only" %>
+              <span class="block size-8 rounded-full <%= color_class %> <%= selected_color == value ? "ring-2 ring-primary ring-offset-2 ring-offset-surface" : "transition-transform hover:scale-110" %>"></span>
+            </label>
+          <% end %>
+          <button class="flex size-8 items-center justify-center rounded-full border border-outline-variant transition-colors hover:bg-surface-container-high" type="button" aria-label="Choose custom color">
+            <span class="material-symbols-outlined text-[16px] text-on-surface-variant">palette</span>
+          </button>
+        </div>
+      </fieldset>
     </div>
-  <% end %>
 
-  <div class="grid gap-md sm:grid-cols-2">
-    <fieldset class="space-y-xs sm:col-span-2">
-      <%= form.label :name, "Workspace name", class: "block font-label-caps text-label-caps uppercase text-on-surface-variant" %>
-      <%= form.text_field :name, class: "w-full border border-outline-variant bg-surface-container-low px-md py-sm font-body-md text-on-surface placeholder:text-on-surface-variant/50 focus:border-primary focus:ring-1 focus:ring-primary", placeholder: "Browser Plugin Project" %>
-      <p class="font-body-sm text-on-surface-variant">A clear name for this collection.</p>
+    <div class="h-px w-full bg-outline-variant"></div>
+
+    <fieldset class="flex flex-col gap-sm">
+      <label class="ln-label-caps">Invite Members</label>
+      <div class="flex flex-col gap-sm md:flex-row">
+        <input class="ln-input flex-1" placeholder="Email address" type="email">
+        <select class="ln-select appearance-none">
+          <option>Viewer</option>
+          <option>Editor</option>
+          <option>Admin</option>
+        </select>
+        <button class="ln-button ln-button-secondary" type="button">Invite</button>
+      </div>
     </fieldset>
-
-    <fieldset class="space-y-xs sm:col-span-2">
-      <%= form.label :description, class: "block font-label-caps text-label-caps uppercase text-on-surface-variant" %>
-      <%= form.textarea :description, class: "h-28 w-full border border-outline-variant bg-surface-container-low px-md py-sm font-body-md text-on-surface placeholder:text-on-surface-variant/50 focus:border-primary focus:ring-1 focus:ring-primary", placeholder: "Links, sessions, and notes for this project..." %>
-    </fieldset>
-
-    <fieldset class="space-y-xs">
-      <%= form.label :icon, class: "block font-label-caps text-label-caps uppercase text-on-surface-variant" %>
-      <%= form.text_field :icon, class: "w-full border border-outline-variant bg-surface-container-low px-md py-sm font-body-md text-on-surface placeholder:text-on-surface-variant/50 focus:border-primary focus:ring-1 focus:ring-primary", placeholder: "folder_open" %>
-    </fieldset>
-
-    <fieldset class="space-y-xs">
-      <%= form.label :color, class: "block font-label-caps text-label-caps uppercase text-on-surface-variant" %>
-      <%= form.text_field :color, class: "w-full border border-outline-variant bg-surface-container-low px-md py-sm font-body-md text-on-surface placeholder:text-on-surface-variant/50 focus:border-primary focus:ring-1 focus:ring-primary", placeholder: "primary" %>
-    </fieldset>
-
-    <fieldset class="space-y-xs">
-      <%= form.label :visibility, class: "block font-label-caps text-label-caps uppercase text-on-surface-variant" %>
-      <%= form.text_field :visibility, class: "w-full border border-outline-variant bg-surface-container-low px-md py-sm font-body-md text-on-surface placeholder:text-on-surface-variant/50 focus:border-primary focus:ring-1 focus:ring-primary", placeholder: "private" %>
-    </fieldset>
-
-    <fieldset class="space-y-xs">
-      <%= form.label :sort_order, class: "block font-label-caps text-label-caps uppercase text-on-surface-variant" %>
-      <%= form.number_field :sort_order, class: "w-full border border-outline-variant bg-surface-container-low px-md py-sm font-body-md text-on-surface placeholder:text-on-surface-variant/50 focus:border-primary focus:ring-1 focus:ring-primary", placeholder: "0" %>
-    </fieldset>
-
-    <label class="flex cursor-pointer items-center justify-between border border-outline-variant bg-surface-container-low px-md py-sm sm:col-span-2">
-      <span>
-        <span class="block font-body-md font-medium text-on-surface">Pin workspace</span>
-        <span class="block font-body-sm text-on-surface-variant">Pinned workspaces are listed first.</span>
-      </span>
-      <%= form.checkbox :pinned, class: "size-5 border-outline-variant bg-surface text-primary focus:ring-primary" %>
-    </label>
   </div>
 
-  <div class="flex flex-col-reverse gap-sm border-t border-outline-variant pt-md sm:flex-row sm:justify-end">
-    <%= link_to "Cancel", workspace.persisted? ? workspace_path(workspace) : workspaces_path, class: "border border-outline-variant px-md py-sm font-body-md text-on-surface-variant transition-colors hover:bg-surface-container-highest hover:text-primary" %>
-    <%= form.submit class: "cursor-pointer bg-primary px-md py-sm font-body-md font-bold text-on-primary transition-opacity hover:opacity-90" %>
+  <div class="<%= footer_class %>">
+    <% if modal %>
+      <button class="ln-button ln-button-secondary" type="button" data-action="dialog#close">Cancel</button>
+    <% else %>
+      <%= link_to "Cancel", workspace.persisted? ? workspace_path(workspace) : workspaces_path, class: "ln-button ln-button-secondary" %>
+    <% end %>
+    <%= form.submit workspace.persisted? ? "Save Changes" : "Create Workspace", class: "ln-button ln-button-primary cursor-pointer" %>
   </div>
 <% end %>

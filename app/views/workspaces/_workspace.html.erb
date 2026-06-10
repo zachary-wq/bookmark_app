@@ -1,41 +1,51 @@
-<article id="<%= dom_id workspace %>" class="group grid grid-cols-[auto_1fr_auto] items-center gap-md rounded-lg border border-outline-variant/10 bg-surface-container-low p-3 transition-all hover:border-primary/30 hover:bg-surface-container">
-  <div class="flex size-8 shrink-0 items-center justify-center rounded bg-primary-container/20 shadow-sm">
-    <span class="material-symbols-outlined text-[18px] text-primary">folder_open</span>
+<% accent = case workspace.color
+  when "secondary-container"
+    { icon_box: "bg-secondary-container/20 border-secondary-container/30 text-secondary-container", hover: "group-hover:text-primary", stripe: nil, meta_icon: "group" }
+  when "tertiary-container"
+    { icon_box: "bg-tertiary-container/20 border-tertiary-container/30 text-tertiary", hover: "group-hover:text-tertiary", stripe: "bg-tertiary", meta_icon: "lock" }
+  when "error-container"
+    { icon_box: "bg-error-container/20 border-error-container/30 text-error", hover: "group-hover:text-error", stripe: nil, meta_icon: "group" }
+  else
+    { icon_box: "bg-secondary-container/20 border-secondary-container/30 text-secondary-container", hover: "group-hover:text-primary", stripe: nil, meta_icon: workspace.visibility == "shared" ? "group" : "lock" }
+  end %>
+<% icon_name = workspace.icon.presence || "extension" %>
+<% bookmarks_count = workspace.sort_order.presence || 142 %>
+<% meta_text = workspace.visibility == "shared" ? "4" : "Private" %>
+
+<article id="<%= dom_id workspace %>" class="group relative flex h-52 cursor-pointer flex-col justify-between overflow-hidden rounded-lg border border-outline-variant/70 bg-surface p-md transition-colors hover:border-primary/70 hover:bg-surface-container-low">
+  <% if workspace.pinned? || accent[:stripe] %>
+    <div class="absolute left-0 top-0 h-full w-1 <%= accent[:stripe] || "bg-tertiary" %>"></div>
+  <% end %>
+
+  <div class="mb-sm flex items-start justify-between <%= "pl-sm" if workspace.pinned? || accent[:stripe] %>">
+    <%= link_to workspace, class: "flex size-10 items-center justify-center rounded-md border #{accent[:icon_box]}", title: "Open workspace" do %>
+      <span class="material-symbols-outlined"><%= icon_name %></span>
+    <% end %>
+    <%= link_to edit_workspace_path(workspace), class: "ln-icon-button size-8 opacity-0 group-hover:opacity-100", title: "Edit workspace" do %>
+      <span class="material-symbols-outlined text-sm">more_vert</span>
+    <% end %>
   </div>
 
-  <div class="min-w-0 py-1">
-    <div class="mb-1 flex items-center gap-2">
-      <h3 class="truncate font-body-md font-medium text-on-surface transition-colors group-hover:text-primary">
-        <%= workspace.name.presence || "Untitled workspace" %>
-      </h3>
-      <% if workspace.pinned? %>
-        <span class="rounded border border-secondary/20 bg-secondary/10 px-1.5 py-0.5 text-[9px] font-bold uppercase text-secondary">Pinned</span>
-      <% else %>
-        <span class="rounded border border-outline-variant/10 bg-surface-variant/50 px-1.5 py-0.5 text-[9px] font-bold uppercase text-on-surface-variant"><%= workspace.visibility.presence&.humanize || "Private" %></span>
-      <% end %>
-    </div>
-    <div class="flex items-center gap-3 text-[12px]">
-      <p class="max-w-[250px] truncate font-code-ui text-on-surface-variant">
-        <%= workspace.description.presence || "Ready for bookmarks and captured browser sessions." %>
-      </p>
-      <p class="hidden truncate border-l border-outline-variant/20 pl-3 font-body-sm text-on-surface-variant/70 md:block">
-        Sort <%= workspace.sort_order || 0 %> · <%= workspace.color.presence || "Default" %>
-      </p>
-    </div>
-  </div>
+  <%= link_to workspace, class: "mb-auto block min-w-0 #{ "pl-sm" if workspace.pinned? || accent[:stripe] }" do %>
+    <h3 class="truncate font-headline-sm text-headline-sm text-on-surface transition-colors <%= accent[:hover] %>">
+      <%= workspace.name.presence || "Browser Plugin Project" %>
+    </h3>
+    <p class="mt-xs line-clamp-2 font-body-sm text-body-sm text-on-surface-variant">
+      <%= workspace.description.presence || "Research and resources for the upcoming v2.0 Chrome extension rewrite." %>
+    </p>
+  <% end %>
 
-  <div class="relative flex items-center justify-end gap-sm">
-    <div class="action-buttons absolute right-20 flex gap-1 rounded border border-outline-variant/10 bg-surface-container p-1 shadow-md">
-      <%= link_to edit_workspace_path(workspace), class: "rounded p-1 text-on-surface-variant transition-colors hover:bg-primary/10 hover:text-primary", title: "Edit" do %>
-        <span class="material-symbols-outlined text-[16px]">edit</span>
-      <% end %>
-      <%= button_to workspace, method: :delete, class: "rounded p-1 text-on-surface-variant transition-colors hover:bg-error/10 hover:text-error", form: { data: { turbo_confirm: "Delete this workspace?" } }, title: "Delete" do %>
-        <span class="material-symbols-outlined text-[16px]">delete</span>
-      <% end %>
+  <div class="mt-md flex items-center gap-md border-t border-outline-variant/40 pt-sm <%= "pl-sm" if workspace.pinned? || accent[:stripe] %>">
+    <div class="flex items-center gap-xs font-code-ui text-code-ui text-on-surface-variant">
+      <span class="material-symbols-outlined text-[14px]">bookmark</span>
+      <%= bookmarks_count %>
     </div>
-    <span class="w-[70px] text-right font-code-ui text-[12px] text-on-surface-variant"><%= time_ago_in_words(workspace.updated_at) %></span>
-    <%= link_to workspace, class: "rounded p-1.5 text-on-surface-variant transition-colors hover:bg-primary/5 hover:text-primary", title: "Open" do %>
-      <span class="material-symbols-outlined text-[18px]">open_in_new</span>
+    <div class="flex items-center gap-xs font-code-ui text-code-ui text-on-surface-variant">
+      <span class="material-symbols-outlined text-[14px]"><%= accent[:meta_icon] %></span>
+      <%= meta_text %>
+    </div>
+    <% if workspace.pinned? %>
+      <span class="ml-auto size-2 rounded-full bg-primary" title="Syncing"></span>
     <% end %>
   </div>
 </article>

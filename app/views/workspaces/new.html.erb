@@ -5,10 +5,10 @@
     <div class="mb-sm flex items-center gap-xs">
       <%= link_to workspaces_path, class: "flex items-center gap-xs py-1 text-on-surface-variant transition-colors hover:text-primary" do %>
         <span class="material-symbols-outlined text-[16px]">terminal</span>
-        <span class="font-label-caps text-label-caps uppercase">Workspaces</span>
+        <span class="ln-label-caps">Workspaces</span>
       <% end %>
       <span class="text-xs text-outline-variant">/</span>
-      <span class="font-label-caps text-label-caps uppercase text-on-surface-variant">Create</span>
+      <span class="ln-label-caps">Create</span>
     </div>
 
     <div class="mb-lg flex items-end justify-between">
@@ -18,8 +18,19 @@
       </div>
     </div>
 
-    <section class="border border-outline-variant bg-surface-container p-lg">
-      <%= render "form", workspace: @workspace %>
+    <section class="ln-panel overflow-hidden p-0">
+      <header class="flex items-center justify-between border-b border-outline-variant bg-surface-container-low px-lg py-md">
+        <h2 class="flex items-center gap-sm font-headline-sm text-headline-sm text-on-surface">
+          <span class="material-symbols-outlined text-primary">add_box</span>
+          Create New Workspace
+        </h2>
+        <%= link_to workspaces_path, class: "ln-icon-button", aria: { label: "Close" } do %>
+          <span class="material-symbols-outlined">close</span>
+        <% end %>
+      </header>
+      <div class="p-lg">
+        <%= render "form", workspace: @workspace %>
+      </div>
     </section>
   </div>
 <% end %>
